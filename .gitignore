@@ -1,3 +1,6 @@
 .venv/
 .env
+memory.json
+.ultron-memory-*.tmp
 __pycache__/
+*.pyc
