@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--screenshot")
     parser.add_argument("--quality", choices=["Low", "Balanced", "High"])
+    parser.add_argument("--state", choices=["idle", "thinking", "speaking", "approval"])
     args = parser.parse_args()
     app = QGuiApplication([])
     engine = QQmlApplicationEngine()
@@ -24,17 +25,25 @@ def main():
     if not engine.rootObjects():
         return 2
     window = engine.rootObjects()[0]
-    if args.quality:
-        orb = window.findChild(QObject, "orb")
-        if orb:
+    orb = window.findChild(QObject, "orb")
+    if orb:
+        if args.quality:
             orb.setProperty("quality", args.quality)
+        if args.state:
+            orb.setProperty("coreState", args.state)
     process = psutil.Process(os.getpid())
     process.cpu_percent(None)
     frames = 0
+    intervals = []
+    last_frame = None
     started = time.perf_counter()
 
     def frame():
-        nonlocal frames
+        nonlocal frames, last_frame
+        now = time.perf_counter()
+        if last_frame is not None:
+            intervals.append((now - last_frame) * 1000)
+        last_frame = now
         frames += 1
 
     window.frameSwapped.connect(frame)
@@ -47,6 +56,10 @@ def main():
         if args.quality:
             print(f"quality={args.quality}")
         print(f"fps={frames/elapsed:.2f}")
+        if intervals:
+            sorted_intervals = sorted(intervals)
+            print(f"frame_median_ms={sorted_intervals[len(sorted_intervals)//2]:.2f}")
+            print(f"frame_p95_ms={sorted_intervals[int((len(sorted_intervals)-1)*.95)]:.2f}")
         print(f"cpu_percent={process.cpu_percent(None):.2f}")
         print(f"rss_mib={process.memory_info().rss/1024/1024:.2f}")
         app.quit()

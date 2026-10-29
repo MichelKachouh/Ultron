@@ -5,5 +5,5 @@ Item {
     property alias coreState: advanced.coreState
     property alias reducedMotion: advanced.reducedMotion
     property alias quality: advanced.quality
-    AdvancedHolographicCore { id: advanced; anchors.fill: parent }
+    HolographicCoreV3 { id: advanced; anchors.fill: parent }
 }
