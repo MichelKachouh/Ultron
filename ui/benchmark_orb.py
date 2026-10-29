@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--screenshot")
     parser.add_argument("--quality", choices=["Low", "Balanced", "High"])
     parser.add_argument("--state", choices=["idle", "thinking", "speaking", "muted", "approval"])
+    parser.add_argument("--turn", type=float, help="Freeze a 3D prototype at this yaw angle")
     args = parser.parse_args()
     app = QGuiApplication([])
     engine = QQmlApplicationEngine()
@@ -31,6 +32,11 @@ def main():
             orb.setProperty("quality", args.quality)
         if args.state:
             orb.setProperty("coreState", args.state)
+    elif args.quality and window.property("quality") is not None:
+        window.setProperty("quality", args.quality)
+    if args.turn is not None:
+        window.setProperty("reducedMotion", True)
+        window.setProperty("turn", args.turn)
     process = psutil.Process(os.getpid())
     process.cpu_percent(None)
     frames = 0

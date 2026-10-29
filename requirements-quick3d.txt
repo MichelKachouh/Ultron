@@ -1,0 +1,2 @@
+# Optional standalone graphics prototype only; main UI keeps the V3.1 fallback.
+PySide6_Addons==6.12.0
