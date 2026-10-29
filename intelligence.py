@@ -46,7 +46,15 @@ class UltronIntelligence:
             },
         )
 
-    def respond(self, user_input, history, approval_callback=None):
+    def respond(
+        self,
+        user_input,
+        history,
+        approval_callback=None,
+        approval_adapter=None,
+        cancellation_token=None,
+        stream_callback=None,
+    ):
         correlation_id = str(uuid.uuid4())
         messages = history[-MAX_HISTORY_MESSAGES:] + [
             {
@@ -78,6 +86,9 @@ class UltronIntelligence:
             print("\nULTRON: ", end="", flush=True)
 
             for chunk in stream:
+                if cancellation_token and cancellation_token.cancelled:
+                    print("\nULTRON: Response cancelled.")
+                    return None
                 for candidate in chunk.candidates or []:
                     if not candidate.content:
                         continue
@@ -88,6 +99,8 @@ class UltronIntelligence:
                         if part.text:
                             response_text += part.text
                             print(part.text, end="", flush=True)
+                            if stream_callback:
+                                stream_callback(part.text)
 
                         if part.function_call:
                             tool_requests.append(part.function_call)
@@ -108,7 +121,9 @@ class UltronIntelligence:
                         tool_name,
                         arguments,
                         approval_callback=approval_callback,
+                        approval_adapter=approval_adapter,
                         audit_logger=self.audit_logger,
+                        cancellation_token=cancellation_token,
                         correlation_id=correlation_id,
                     )
 
@@ -146,9 +161,14 @@ class UltronIntelligence:
                 )
 
                 for chunk in final_stream:
+                    if cancellation_token and cancellation_token.cancelled:
+                        print("\nULTRON: Response cancelled.")
+                        return None
                     if chunk.text:
                         final_text += chunk.text
                         print(chunk.text, end="", flush=True)
+                        if stream_callback:
+                            stream_callback(chunk.text)
 
                 print()
 
