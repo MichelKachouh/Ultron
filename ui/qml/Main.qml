@@ -18,6 +18,7 @@ ApplicationWindow {
             Text { text: new Date().toLocaleTimeString(Qt.locale(), "HH:mm:ss"); color: Theme.text; font.family: Theme.mono; font.pixelSize: 11
                 Timer { interval: 1000; running: true; repeat: true; onTriggered: parent.text=new Date().toLocaleTimeString(Qt.locale(),"HH:mm:ss") }
             }
+            ComboBox { model:["Low","Balanced","High"]; currentIndex:1; onActivated: ultron.setGraphicsQuality(currentText); font.family:Theme.mono; Layout.preferredWidth:120 }
             Button { text: ultron.reducedMotion ? "MOTION: REDUCED" : "MOTION: ACTIVE"; onClicked: ultron.toggleReducedMotion(); font.family: Theme.mono }
             Button { text: "SUMMON CORE"; onClicked: floatingOrb.summon(); font.family: Theme.mono }
         }
@@ -37,8 +38,8 @@ ApplicationWindow {
                 Layout.fillWidth: true; Layout.fillHeight: true
                 Item {
                     anchors.fill: parent
-                    ThinkingNodes { anchors.fill: parent; coreState: ultron.state }
-                    HolographicCore { anchors.centerIn: parent; width: Math.min(parent.width*.72,parent.height*.90); height: width; coreState: ultron.muted && ultron.state==="idle" ? "muted" : ultron.state; reducedMotion: ultron.reducedMotion }
+                    ThinkingNodes { anchors.fill: parent; coreState: ultron.state; activities: ultron.activities }
+                    HolographicCore { anchors.centerIn: parent; width: Math.min(parent.width*.76,parent.height*.94); height: width; coreState: ultron.state; reducedMotion: ultron.reducedMotion; quality: ultron.graphicsQuality }
                     Text { anchors.left: parent.left; anchors.bottom: parent.bottom; text: "VISUALIZATION: EXECUTION CONTEXT ONLY  //  NO PRIVATE REASONING"; color: Theme.muted; font.family: Theme.mono; font.pixelSize: 8 }
                 }
             }

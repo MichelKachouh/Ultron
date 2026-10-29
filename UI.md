@@ -21,6 +21,7 @@ The existing CLI remains available through `main.py`.
 
 - Three-column command center with live CPU, frequency, RAM, disk, disk I/O, network I/O, and uptime. Unsupported GPU telemetry explicitly shows `Unavailable`.
 - Detailed 2.5D holographic core rendered from more than 200 circuit segments, 12 segmented rings, radial paths, nodes, halos, parallax-like latitude layers, and state colors.
+- V2 layered renderer with independently rotating circuit shells, luminous nucleus, curved filaments, particles, Low/Balanced/High quality, and measured performance; see `VISUAL_V2.md`.
 - Verified activity nodes for Gemini network and registered tools; idle categories stay inactive.
 - Searchable, isolated conversations with create, select, rename backend support, and confirmation-gated deletion/clear APIs.
 - Legacy memory inspector and atomic edit/delete/clear backend APIs. Destructive QML actions require confirmation.

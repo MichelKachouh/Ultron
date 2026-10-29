@@ -119,6 +119,8 @@ class DashboardController(QObject):
     statusChanged = Signal()
     titleChanged = Signal()
     pendingApprovalChanged = Signal()
+    graphicsQualityChanged = Signal()
+    activitiesChanged = Signal()
     floatingOrbRequested = Signal()
     auditRecord = Signal(dict)
 
@@ -126,7 +128,7 @@ class DashboardController(QObject):
         super().__init__(parent)
         self._messages_model = DictListModel(["role", "text", "timestamp", "kind"])
         self._logs_model = DictListModel(["timestamp", "category", "severity", "message"])
-        self._telemetry_model = DictListModel(["label", "value", "percent", "accent"])
+        self._telemetry_model = DictListModel(["label", "value", "percent", "accent", "samples"])
         self._conversations_model = DictListModel(["conversationId", "title", "timestamp", "preview"])
         self._memories_model = DictListModel(["index", "role", "text"])
         self.approval = ApprovalBridge(self)
@@ -139,6 +141,9 @@ class DashboardController(QObject):
         self._status = "SYSTEM READY"
         self._title = "New conversation"
         self._pending_approval = {}
+        self._graphics_quality = "Balanced"
+        self._activities = {name: False for name in ("files", "folders", "domains", "applications", "tools", "databases", "memory", "gemini")}
+        self._metric_history = {name: [] for name in ("CPU", "GPU", "RAM", "DISK", "NETWORK", "UPTIME")}
         self._token = None
         self._assistant_buffer = ""
         self._pool = QThreadPool.globalInstance()
@@ -183,6 +188,12 @@ class DashboardController(QObject):
     @Property("QVariantMap", notify=pendingApprovalChanged)
     def pendingApproval(self): return self._pending_approval
 
+    @Property(str, notify=graphicsQualityChanged)
+    def graphicsQuality(self): return self._graphics_quality
+
+    @Property("QVariantMap", notify=activitiesChanged)
+    def activities(self): return self._activities
+
     @Property(QObject, constant=True)
     def messages(self): return self._messages_model
 
@@ -220,6 +231,7 @@ class DashboardController(QObject):
         self._set_busy(True, "thinking", "PROCESSING REQUEST")
         self._token = CancellationToken()
         self._append_log("Network", "INFO", "Gemini request started")
+        self._pulse_activity("gemini")
         worker = ChatWorker(prompt, history, self.approval, self._audit, self._token)
         worker.signals.delta.connect(self._on_delta)
         worker.signals.finished.connect(self._on_finished)
@@ -247,6 +259,14 @@ class DashboardController(QObject):
     def toggleReducedMotion(self):
         self._reduced_motion = not self._reduced_motion
         self.reducedMotionChanged.emit()
+
+    @Slot(str)
+    def setGraphicsQuality(self, quality):
+        if quality not in {"Low", "Balanced", "High"} or quality == self._graphics_quality:
+            return
+        self._graphics_quality = quality
+        self.graphicsQualityChanged.emit()
+        self._append_log("System", "INFO", f"Graphics quality set to {quality}")
 
     @Slot(str, str)
     def decideApproval(self, request_id, outcome):
@@ -320,6 +340,7 @@ class DashboardController(QObject):
             history = load_memory()
             self._memories_model.reset_items([{"index": index, "role": item["role"], "text": item["parts"][0]["text"]} for index, item in enumerate(history)])
             self._append_log("Memory", "INFO", f"Legacy memory loaded: {len(history)} entries")
+            self._pulse_activity("memory")
         except MemoryLoadError:
             self._memories_model.reset_items([])
             self._append_log("Memory", "ERROR", "Legacy memory validation failed; file preserved")
@@ -436,14 +457,37 @@ class DashboardController(QObject):
         event = record.get("event", "event")
         if event.startswith("tool"):
             category = "Tools"
+            self._pulse_activity("tools")
         elif event.startswith("network"):
             category = "Network"
+            self._pulse_activity("gemini")
         elif event.startswith("approval"):
             category = "Security"
+            self._pulse_activity("tools")
         else:
             category = "System"
         severity = "ERROR" if "failed" in event or "timeout" in event else ("WARN" if "denied" in event or "cancel" in event else "INFO")
         self._append_log(category, severity, event.replace(".", " / ").replace("_", " ").upper())
+
+    def _pulse_activity(self, name):
+        if name not in self._activities:
+            return
+        self._activities = dict(self._activities)
+        self._activities[name] = True
+        self.activitiesChanged.emit()
+
+        def clear():
+            self._activities = dict(self._activities)
+            self._activities[name] = False
+            self.activitiesChanged.emit()
+
+        QTimer.singleShot(2500, clear)
+
+    def _history(self, name, value):
+        values = self._metric_history[name]
+        values.append(round(float(value), 2))
+        del values[:-32]
+        return list(values)
 
     def _append_log(self, category, severity, message):
         self._logs_model.append({"timestamp": short_time(), "category": category, "severity": severity, "message": message})
@@ -471,12 +515,12 @@ class DashboardController(QObject):
         write_rate = (disk_io.write_bytes - self._last_disk.write_bytes) / elapsed / 1024 / 1024
         cpu = psutil.cpu_percent(interval=None)
         rows = [
-            {"label": "CPU", "value": f"{cpu:.0f}%  /  {frequency.current / 1000:.2f} GHz" if frequency else f"{cpu:.0f}%  /  Frequency unavailable", "percent": cpu, "accent": "#f2aa3b"},
-            {"label": "GPU", "value": "Unavailable", "percent": 0, "accent": "#6f7680"},
-            {"label": "RAM", "value": f"{memory.percent:.0f}%  /  {memory.used / 1024**3:.1f}/{memory.total / 1024**3:.1f} GiB", "percent": memory.percent, "accent": "#d57a32"},
-            {"label": "DISK", "value": f"{disk.percent:.0f}%  /  R {read_rate:.1f} / W {write_rate:.1f} MiB/s", "percent": disk.percent, "accent": "#c54a34"},
-            {"label": "NETWORK", "value": f"UP {upload:.1f} / DOWN {download:.1f} KiB/s", "percent": min(100, (upload + download) / 10), "accent": "#39b8c8"},
-            {"label": "UPTIME", "value": f"{uptime // 86400}d {(uptime % 86400) // 3600}h {(uptime % 3600) // 60}m", "percent": 100, "accent": "#77a875"},
+            {"label": "CPU", "value": f"{cpu:.0f}%  /  {frequency.current / 1000:.2f} GHz" if frequency else f"{cpu:.0f}%  /  Frequency unavailable", "percent": cpu, "accent": "#ffb52e", "samples": self._history("CPU", cpu)},
+            {"label": "GPU", "value": "Unavailable", "percent": 0, "accent": "#626a73", "samples": self._history("GPU", 0)},
+            {"label": "RAM", "value": f"{memory.percent:.0f}%  /  {memory.used / 1024**3:.1f}/{memory.total / 1024**3:.1f} GiB", "percent": memory.percent, "accent": "#d57a32", "samples": self._history("RAM", memory.percent)},
+            {"label": "DISK", "value": f"{disk.percent:.0f}%  /  R {read_rate:.1f} / W {write_rate:.1f} MiB/s", "percent": disk.percent, "accent": "#b71532", "samples": self._history("DISK", min(100, read_rate+write_rate))},
+            {"label": "NETWORK", "value": f"UP {upload:.1f} / DOWN {download:.1f} KiB/s", "percent": min(100, (upload + download) / 10), "accent": "#2ab9d2", "samples": self._history("NETWORK", min(100, (upload+download)/10))},
+            {"label": "UPTIME", "value": f"{uptime // 86400}d {(uptime % 86400) // 3600}h {(uptime % 3600) // 60}m", "percent": 100, "accent": "#77a875", "samples": self._history("UPTIME", 100)},
         ]
         self._telemetry_model.reset_items(rows)
         self._last_net, self._last_disk, self._last_poll = net, disk_io, now

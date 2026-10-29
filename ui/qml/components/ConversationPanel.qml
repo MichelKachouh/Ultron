@@ -31,6 +31,7 @@ Panel {
                     Text { anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 4; text: parent.parent.timestamp; color: Theme.muted; font.family: Theme.mono; font.pixelSize: 7 }
                 }
             }
+            Text { anchors.centerIn: parent; visible: messagesView.count===0; text: "AWAITING DIRECTIVE\nSECURE CHANNEL READY"; horizontalAlignment:Text.AlignHCenter; color:"#3f494f"; font.family:Theme.mono; font.pixelSize:10; font.letterSpacing:1.5 }
         }
         TextArea {
             id: composer; Layout.fillWidth: true; Layout.preferredHeight: 80; placeholderText: ultron.busy ? "ULTRON IS PROCESSING..." : "ENTER DIRECTIVE..."; enabled: !ultron.busy
