@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--screenshot")
     parser.add_argument("--quality", choices=["Low", "Balanced", "High"])
-    parser.add_argument("--state", choices=["idle", "thinking", "speaking", "approval"])
+    parser.add_argument("--state", choices=["idle", "thinking", "speaking", "muted", "approval"])
     args = parser.parse_args()
     app = QGuiApplication([])
     engine = QQmlApplicationEngine()
