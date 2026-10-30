@@ -9,20 +9,32 @@ Window {
     property string quality: "Balanced"
     property int fragments: quality === "High" ? 220 : quality === "Low" ? 60 : 130
     property int structures: quality === "High" ? 68 : quality === "Low" ? 22 : 44
+    property int fragmentOverride: -1
+    property int structureOverride: -1
+    property int frameOverride: -1
+    property bool disableAo: false
+    property bool disableMsaa: false
+    property bool enableAnimation: true
+    property bool collectStats: false
+    readonly property double profileDrawCalls: view.renderStats.drawCallCount
+    readonly property double profileMeshBytes: view.renderStats.meshDataSize
+    readonly property double profileRenderMs: view.renderStats.renderTime
+    readonly property double profileSyncMs: view.renderStats.syncTime
     property real turn: 0
     NumberAnimation on turn {
         from: 0; to: 360; duration: 44000; loops: Animation.Infinite
-        running: !window.reducedMotion && window.visible
+        running: window.enableAnimation && !window.reducedMotion && window.visible
     }
 
     View3D {
         id: view
+        renderStats.extendedDataCollectionEnabled: window.collectStats
         anchors.fill: parent
         environment: SceneEnvironment {
             backgroundMode: SceneEnvironment.Transparent
-            antialiasingMode: SceneEnvironment.MSAA
+            antialiasingMode: window.disableMsaa ? SceneEnvironment.NoAA : SceneEnvironment.MSAA
             antialiasingQuality: SceneEnvironment.High
-            aoEnabled: true
+            aoEnabled: !window.disableAo
             aoStrength: 48
         }
         camera: PerspectiveCamera { position: Qt.vector3d(0, 0, 610); fieldOfView: 42 }
@@ -38,7 +50,7 @@ Window {
 
             // Three broken spatial frames echo V3.1's offset mechanisms.
             Repeater3D {
-                model: window.quality === "High" ? 144 : window.quality === "Low" ? 48 : 96
+                model: window.frameOverride >= 0 ? window.frameOverride : window.quality === "High" ? 144 : window.quality === "Low" ? 48 : 96
                 delegate: Model {
                     required property int index
                     property int frame: Math.floor(index / (window.quality === "High" ? 48 : window.quality === "Low" ? 16 : 32))
@@ -59,7 +71,7 @@ Window {
             // Partial heavy ribs at several depths. Their occlusion genuinely
             // changes as the parent rotates around the vertical axis.
             Repeater3D {
-                model: window.structures
+                model: window.structureOverride >= 0 ? window.structureOverride : window.structures
                 delegate: Model {
                     required property int index
                     property real a: (index * 137.508) * Math.PI / 180
@@ -78,7 +90,7 @@ Window {
             // Short filaments are scattered inside the volume as actual 3D
             // bars rather than painted onto a plane.
             Repeater3D {
-                model: window.fragments
+                model: window.fragmentOverride >= 0 ? window.fragmentOverride : window.fragments
                 delegate: Model {
                     required property int index
                     property real u: ((index*73)%251)/251

@@ -1,0 +1,64 @@
+[
+  {
+    "variant": "low_count",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "59.89",
+      "frame_median_ms": "16.56",
+      "frame_p95_ms": "22.23",
+      "cpu_percent": "80.70",
+      "rss_mib": "218.55",
+      "top_threads_cpu_percent": "16056:46.0,13724:21.6,13876:6.3"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "nucleus_only",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "59.70",
+      "frame_median_ms": "16.66",
+      "frame_p95_ms": "19.84",
+      "cpu_percent": "20.70",
+      "rss_mib": "177.99",
+      "top_threads_cpu_percent": "11248:9.6,18628:6.7,19704:4.3"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "static",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "0.00",
+      "cpu_percent": "1.60",
+      "rss_mib": "207.76",
+      "top_threads_cpu_percent": "28472:1.6,13964:0.8,13960:0.0"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "opengl",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.OpenGL",
+      "fps": "59.81",
+      "frame_median_ms": "16.65",
+      "frame_p95_ms": "19.41",
+      "cpu_percent": "101.40",
+      "rss_mib": "239.26",
+      "top_threads_cpu_percent": "4400:67.7,3416:27.7,12880:5.1"
+    },
+    "stderr": ""
+  }
+]

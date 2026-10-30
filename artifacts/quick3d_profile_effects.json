@@ -1,0 +1,66 @@
+[
+  {
+    "variant": "baseline",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "60.25",
+      "frame_median_ms": "16.54",
+      "frame_p95_ms": "19.53",
+      "cpu_percent": "85.50",
+      "rss_mib": "217.28",
+      "top_threads_cpu_percent": "20684:50.6,10392:30.8,28372:3.7"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "no_ao",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "60.23",
+      "frame_median_ms": "16.71",
+      "frame_p95_ms": "18.65",
+      "cpu_percent": "61.50",
+      "rss_mib": "233.15",
+      "top_threads_cpu_percent": "12472:34.8,22004:20.2,29252:4.7"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "no_msaa",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "60.25",
+      "frame_median_ms": "16.58",
+      "frame_p95_ms": "19.14",
+      "cpu_percent": "85.90",
+      "rss_mib": "196.07",
+      "top_threads_cpu_percent": "12136:46.6,22084:24.2,20584:5.7"
+    },
+    "stderr": ""
+  },
+  {
+    "variant": "no_ao_no_msaa",
+    "repetition": 1,
+    "returncode": 0,
+    "metrics": {
+      "renderer": "Quick3DOrbPrototype",
+      "graphics_api": "GraphicsApi.Direct3D11",
+      "fps": "60.09",
+      "frame_median_ms": "16.63",
+      "frame_p95_ms": "18.82",
+      "cpu_percent": "58.40",
+      "rss_mib": "194.03",
+      "top_threads_cpu_percent": "412:33.4,26536:19.1,11992:4.5"
+    },
+    "stderr": ""
+  }
+]
