@@ -1,0 +1,23 @@
+{
+  "low": {
+    "bronze": 1907,
+    "gold": 4700,
+    "orange": 3390,
+    "pale": 2150,
+    "plates": 336
+  },
+  "balanced": {
+    "bronze": 2851,
+    "gold": 6253,
+    "orange": 4231,
+    "pale": 3206,
+    "plates": 336
+  },
+  "high": {
+    "bronze": 3556,
+    "gold": 7517,
+    "orange": 4921,
+    "pale": 4020,
+    "plates": 336
+  }
+}
