@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--screenshot")
     parser.add_argument("--quality", choices=["Low", "Balanced", "High"])
-    parser.add_argument("--state", choices=["idle", "thinking", "speaking", "muted", "approval"])
+    parser.add_argument("--state", choices=["idle", "thinking", "listening", "speaking", "muted", "approval"])
     parser.add_argument("--turn", type=float, help="Freeze a 3D prototype at this yaw angle")
     parser.add_argument("--warmup", type=float, default=0.0)
     parser.add_argument("--graphics-info", action="store_true")
