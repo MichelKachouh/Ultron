@@ -1,5 +1,9 @@
 # Holographic Core V4 — isolated evaluation
 
+Historical first checkpoint (`501f9f0` / `9cc0aa1`). The current isolated renderer
+has a subsequent [surface refinement evaluation](HOLOGRAPHIC_CORE_V4_SURFACES.md).
+The measurements below describe the first checkpoint, not the newer code.
+
 Date: 2026-10-30. Branch: `feature/ultron-holographic-v4`.
 
 **Decision: keep V3.1 active.** V4 proves that the seeded circuitry can become

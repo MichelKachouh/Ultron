@@ -51,7 +51,7 @@ class Geometry:
             thickness = max(.19, width*SCALE/source.R)
             self.add(group, (start+end)*.5, rotation,
                      QVector3D(direction.length()/100, thickness/100, thickness/100),
-                     (.45+alpha/400)*(1.1 if glow else 1))
+                     (alpha/255)*(1.15 if glow else .8))
 
     def dot(self, painter, x, y, z, size, rgb, alpha, halo=False):
         side = max(.30, size*SCALE/source.R*1.6)/100
@@ -72,7 +72,7 @@ def build(density=1):
     with patch.object(source, "line", geometry.line), patch.object(source, "dot", geometry.dot):
         source.chassis(painter, random.Random(source.SEED+9173), density)
         source.panels(painter, random.Random(source.SEED+9174), density)
-        for yaw, factor, offset in ((0, 1, 0), (90, .65, 3401)):
+        for yaw, factor, offset in ((0, .30, 0), (90, .22, 3401)):
             geometry.yaw = yaw
             source.circuitry(painter, random.Random(source.SEED+offset), density*.55*factor, False)
             source.circuitry(painter, random.Random(source.SEED+18346+offset), density*factor, True)
@@ -81,7 +81,11 @@ def build(density=1):
         # Center the energy engine in the volume, rather than on the front surface.
         original_point = geometry.point
         geometry.point = lambda p: original_point((p[0], p[1], p[2]-.40))
-        source.nucleus(painter, random.Random(source.SEED+27519), density)
+        # Reuse the seed and segmented arcs, omitting the old flat radial burst.
+        old_line = source.line
+        with patch.object(source, "line", lambda painter, xyz, *a, **kw:
+                          old_line(painter, xyz, *a, **kw) if len(xyz)>3 else None):
+            source.nucleus(painter, random.Random(source.SEED+27519), density)
         geometry.point = original_point
     # Dark irregular backing plates create real occlusion and breathing spaces.
     rng = random.Random(source.SEED)
@@ -98,6 +102,8 @@ def build(density=1):
         (.76, 68, -23, .2, 4.7, .16),
         (.97, -53, 62, 1.2, 3.3, .09),
         (.62, 29, -35, -1.2, 3.8, .13),
+        (.53, -36, 32, -.4, 4.0, .11),
+        (.68, 46, 58, 1.4, 3.4, .075),
         (.39, -18, 20, .3, 4.8, .085)):
         rotation = QQuaternion.fromEulerAngles(pitch, yaw, 0)
         def local(a, r, z):
@@ -130,17 +136,53 @@ def build(density=1):
             for surface in (radius+.008, radius-.008):
                 geometry.line(None,[local(a,surface,-width*.34),local((a+b)/2,surface,-width*.34),
                     local((a+b)/2,surface,width*.32),local(b,surface,width*.32)],source.ORANGE,155,.55)
-    # Nested gyroscopic nucleus cages: luminous arcs around a dark cavity.
-    for ring in range(7):
-        q = QQuaternion.fromEulerAngles(ring*19-40,ring*31-70,ring*7)
-        r = .07+ring*.018
+    # Tangential panel banks wrap the volume. Gaps and unequal bank dimensions
+    # form distinct assemblies rather than a uniform latitude/longitude cage.
+    for bank, (longitude, latitude, rows, columns) in enumerate((
+            (-48, 12, 12, 5), (28, -24, 8, 7), (74, 30, 10, 4),
+            (-105, -30, 8, 5), (142, 22, 11, 6), (-174, -12, 8, 6),
+            (6, 57, 5, 5))):
+        radius = .91 + (bank%3)*.035
+        for row in range(rows):
+            for column in range(columns):
+                if (row*7+column*11+bank)%13 in (0,1,2):
+                    continue
+                lon = math.radians(longitude) + (column-(columns-1)/2)*.075
+                lat = math.radians(latitude) + (row-(rows-1)/2)*.071
+                normal = QVector3D(math.sin(lon)*math.cos(lat), math.sin(lat), math.cos(lon)*math.cos(lat))
+                q = QQuaternion.fromDirection(normal,QVector3D(0,1,0))
+                position = normal*(radius*SCALE)
+                width = radius*SCALE*.065
+                height = radius*SCALE*(.055 if row%4 else .063)
+                geometry.add("plates",position,q.toEulerAngles(),QVector3D(width/100,height/100,.009),
+                             .35+((row*19+column*13)%17)/26)
+                # Unequal protruding bus connectors establish the broken silhouette.
+                if column == 0 and row%3 == 0:
+                    extension = q.rotatedVector(QVector3D(-width*.8,0,0))
+                    geometry.add("bronze",position+extension,q.toEulerAngles(),QVector3D(width*.016,.012,.019),.7)
+                if row%3 == 1 and column%2 == 0:
+                    node = position + q.rotatedVector(QVector3D(width*.3,height*.3,1))
+                    geometry.add("pale",node,q.toEulerAngles(),QVector3D(.009,.009,.009),.92)
+    # Unequal segmented radial conduits connect the engine to its outer banks.
+    for index, angle in enumerate((-2.8,-1.9,-.55,.3,1.5,2.5)):
+        direction = QVector3D(math.cos(angle),math.sin(angle),.18*(index%3-1)).normalized()
+        orientation = QQuaternion.rotationTo(QVector3D(1,0,0),direction).toEulerAngles()
+        for segment in range(6):
+            radius = .23 + segment*.096
+            center = direction*(radius*SCALE)+QVector3D(8,3,(index%2-.5)*38)
+            geometry.add("plates",center,orientation,QVector3D(.135,.025,.028),.75)
+            geometry.add("pale",center+QVector3D(0,0,2.6),orientation,QVector3D(.012,.009,.009),.9)
+    # A layered coil engine, retaining a coherent front aperture as it rotates.
+    for ring in range(9):
+        q = QQuaternion.fromEulerAngles(ring*2-8,ring*3-12,ring*7)
+        r = .085+ring*.011
         for j in range(80):
             if j%23 in (0,1,2): continue
             points=[]
             for a in (j*math.tau/80,(j+.92)*math.tau/80):
                 v=q.rotatedVector(QVector3D(r*math.cos(a),r*math.sin(a),0))
                 points.append((v.x()+.055,v.y()-.018,v.z()))
-            geometry.line(None,points,source.PALE if ring%3==0 else source.GOLD,240,1.3)
+            geometry.line(None,points,source.PALE if ring%4==0 else source.GOLD,240,2.0)
     return geometry.groups
 
 

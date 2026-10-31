@@ -41,29 +41,31 @@ Item {
             glowEnabled: !core.disableBloom && !core.muted
             glowBlendMode: ExtendedSceneEnvironment.GlowBlendMode.Additive
             glowLevel: ExtendedSceneEnvironment.GlowLevel.One | ExtendedSceneEnvironment.GlowLevel.Two | ExtendedSceneEnvironment.GlowLevel.Three
-            glowStrength: 1; glowIntensity: .45; glowBloom: .03
-            glowHDRMinimumValue: 1.1
+            glowStrength: 1; glowIntensity: .65; glowBloom: .02
+            glowHDRMinimumValue: 1.2
         }
         camera: PerspectiveCamera { position: Qt.vector3d(0,0,610); fieldOfView: 42 }
-        DirectionalLight { eulerRotation: Qt.vector3d(-30,-35,0); brightness: .25; ambientColor: "#322416" }
-        PointLight { position: Qt.vector3d(10,0,80); color: core.energy; brightness: .3 }
+        DirectionalLight { eulerRotation: Qt.vector3d(-30,-35,0); brightness: 1.4; ambientColor: "#322416" }
+        PointLight { position: Qt.vector3d(10,0,80); color: core.energy; brightness: 2 }
         Node {
             eulerRotation: Qt.vector3d(0,core.turn,0)
-            PrincipledMaterial { id: bronze; baseColor: Qt.darker(core.secondary,3); metalness: .65; roughness: .6
-                emissiveFactor: core.emission(core.secondary,.04) }
-            PrincipledMaterial { id: gold; baseColor: Qt.darker(core.energy,3)
-                emissiveFactor: core.emission(core.energy,.8) }
-            PrincipledMaterial { id: orange; baseColor: core.secondary
-                emissiveFactor: core.emission(core.secondary,.5) }
-            PrincipledMaterial { id: pale; baseColor: Qt.darker(core.highlight,3)
-                emissiveFactor: core.emission(core.highlight,core.muted ? .3 : 2.2) }
-            PrincipledMaterial { id: dark; baseColor: "#120e09"; metalness: .55; roughness: .58 }
+            V4CircuitMaterial { id: bronze; tint: core.secondary; power: .25 }
+            V4CircuitMaterial { id: gold; tint: core.energy; power: core.muted ? .4 : 3.0 }
+            V4CircuitMaterial { id: orange; tint: core.secondary; power: core.muted ? .25 : 1.7 }
+            V4CircuitMaterial { id: pale; tint: core.highlight; power: core.muted ? .5 : 7.0 }
+            CustomMaterial {
+                id: dark
+                property color tint: core.energy
+                property real power: core.muted ? .25 : 1.4
+                vertexShader: "v4_shaders/instance.vert"
+                fragmentShader: "v4_shaders/panel.frag"
+            }
             Model { source: "#Cube"; materials: [bronze]; instancing: FileInstancing { source: "v4_instances/"+core.preset+"_bronze.xml" } }
             Model { source: "#Cube"; materials: [gold]; instancing: FileInstancing { source: "v4_instances/"+core.preset+"_gold.xml" } }
             Model { source: "#Cube"; materials: [orange]; instancing: FileInstancing { source: "v4_instances/"+core.preset+"_orange.xml" } }
             Model { source: "#Cube"; materials: [pale]; instancing: FileInstancing { source: "v4_instances/"+core.preset+"_pale.xml" } }
             Model { source: "#Cube"; materials: [dark]; instancing: FileInstancing { source: "v4_instances/"+core.preset+"_plates.xml" } }
-            Model { source: "#Sphere"; position: Qt.vector3d(8.8,2.88,0); scale: Qt.vector3d(.085,.085,.085); materials: [pale] }
+            Model { source: "#Sphere"; position: Qt.vector3d(8.8,2.88,0); scale: Qt.vector3d(.035,.035,.035); materials: PrincipledMaterial { baseColor: core.highlight; emissiveFactor: core.emission(core.highlight,4) } }
         }
     }
 }

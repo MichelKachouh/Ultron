@@ -1,23 +1,23 @@
 {
   "low": {
-    "bronze": 1907,
-    "gold": 4700,
-    "orange": 3390,
-    "pale": 2150,
-    "plates": 336
+    "bronze": 1311,
+    "gold": 4487,
+    "orange": 3608,
+    "pale": 1687,
+    "plates": 735
   },
   "balanced": {
-    "bronze": 2851,
-    "gold": 6253,
-    "orange": 4231,
-    "pale": 3206,
-    "plates": 336
+    "bronze": 1635,
+    "gold": 5101,
+    "orange": 3929,
+    "pale": 2093,
+    "plates": 735
   },
   "high": {
-    "bronze": 3556,
-    "gold": 7517,
-    "orange": 4921,
-    "pale": 4020,
-    "plates": 336
+    "bronze": 1920,
+    "gold": 5566,
+    "orange": 4177,
+    "pale": 2389,
+    "plates": 735
   }
 }

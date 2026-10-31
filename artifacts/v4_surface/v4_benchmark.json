@@ -1,0 +1,90 @@
+[
+  {
+    "renderer": "v31",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 0,
+    "repeat": 1,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x19bef529210 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x19bef513740 for window 0x19bef529210\nqt_log=Attempting to seed pipeline cache for QRhi 0x19bef513740 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nqt_log=animation driver switched to timer mode\nrenderer=V31Comparison\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.72\nmeasured_seconds=7.922\nframe_count=481\nwindow_exposed=True\nframe_median_ms=2.59\nframe_p95_ms=33.55\nframe_max_ms=49.10\ncpu_percent=11.00\nrss_mib=140.67\ntop_threads_cpu_percent=19140:6.5,21356:2.8,5224:1.6\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x19bef513740 was 0 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v4",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 0,
+    "repeat": 1,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x1f8ec477b20 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x1f8ec72d800 for window 0x1f8ec477b20\nqt_log=Attempting to seed pipeline cache for QRhi 0x1f8ec72d800 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nrenderer=HolographicCoreV4Prototype\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.28\nmeasured_seconds=7.946\nframe_count=479\nwindow_exposed=True\nframe_median_ms=16.62\nframe_p95_ms=20.06\nframe_max_ms=25.95\ncpu_percent=40.60\nrss_mib=245.32\ntop_threads_cpu_percent=11056:19.9,19844:7.9,4624:4.7\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x1f8ec72d800 was 2 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v31",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 1,
+    "repeat": 1,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x1e215efc050 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x1e217bd7ea0 for window 0x1e215efc050\nqt_log=Attempting to seed pipeline cache for QRhi 0x1e217bd7ea0 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nqt_log=animation driver switched to timer mode\nrenderer=V31Comparison\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.47\nmeasured_seconds=7.938\nframe_count=480\nwindow_exposed=True\nframe_median_ms=8.24\nframe_p95_ms=34.22\nframe_max_ms=60.30\ncpu_percent=16.40\nrss_mib=123.55\ntop_threads_cpu_percent=19164:8.1,18480:4.9,2560:3.7\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x1e217bd7ea0 was 0 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v4",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 1,
+    "repeat": 1,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x25168b54b60 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x25168e1f380 for window 0x25168b54b60\nqt_log=Attempting to seed pipeline cache for QRhi 0x25168e1f380 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nrenderer=HolographicCoreV4Prototype\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.40\nmeasured_seconds=7.931\nframe_count=479\nwindow_exposed=True\nframe_median_ms=16.60\nframe_p95_ms=18.29\nframe_max_ms=32.18\ncpu_percent=28.50\nrss_mib=161.18\ntop_threads_cpu_percent=27224:13.0,13044:7.9,23912:5.3\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x25168e1f380 was 0 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v31",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 0,
+    "repeat": 2,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x13ecb62cff0 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x13ecb65ee30 for window 0x13ecb62cff0\nqt_log=Attempting to seed pipeline cache for QRhi 0x13ecb65ee30 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nqt_log=animation driver switched to timer mode\nrenderer=V31Comparison\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.58\nmeasured_seconds=7.940\nframe_count=481\nwindow_exposed=True\nframe_median_ms=2.40\nframe_p95_ms=33.10\nframe_max_ms=49.26\ncpu_percent=11.10\nrss_mib=140.21\ntop_threads_cpu_percent=3128:7.7,12376:2.6,13868:1.4\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x13ecb65ee30 was 0 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v4",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 0,
+    "repeat": 2,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x2053f5e13a0 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x2053f838d10 for window 0x2053f5e13a0\nqt_log=Attempting to seed pipeline cache for QRhi 0x2053f838d10 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nrenderer=HolographicCoreV4Prototype\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.09\nmeasured_seconds=7.971\nframe_count=479\nwindow_exposed=True\nframe_median_ms=16.64\nframe_p95_ms=18.26\nframe_max_ms=21.01\ncpu_percent=35.90\nrss_mib=248.81\ntop_threads_cpu_percent=7004:18.6,17992:7.4,19108:3.3\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x2053f838d10 was 4 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v31",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 1,
+    "repeat": 2,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x17863c22010 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x17863c675d0 for window 0x17863c22010\nqt_log=Attempting to seed pipeline cache for QRhi 0x17863c675d0 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nqt_log=animation driver switched to timer mode\nrenderer=V31Comparison\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.30\nmeasured_seconds=7.977\nframe_count=481\nwindow_exposed=True\nframe_median_ms=2.05\nframe_p95_ms=33.18\nframe_max_ms=34.02\ncpu_percent=13.80\nrss_mib=123.70\ntop_threads_cpu_percent=24884:5.3,13952:5.1,27632:2.9\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x17863c675d0 was 0 ms\n",
+    "stderr": ""
+  },
+  {
+    "renderer": "v4",
+    "state": "idle",
+    "angle": null,
+    "quality": "Balanced",
+    "adapter": 1,
+    "repeat": 2,
+    "returncode": 0,
+    "stdout": "qt_log=threaded render loop\nqt_log=Using sg animation driver\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Animation Driver: using vsync: 16.65 ms\nqt_log=Creating QRhi with backend D3D11 for window 0x1c4f258aad0 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1\nqt_log=FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2\nqt_log=Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)\nqt_log=Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)\nqt_log=  using this adapter\nqt_log=Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)\nqt_log=Created QRhi 0x1c4f46c9560 for window 0x1c4f258aad0\nqt_log=Attempting to seed pipeline cache for QRhi 0x1c4f46c9560 from 'C:/Users/user/AppData/Local/python/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'\nqt_log=Seeded bytecode cache with 28 shaders\nqt_log=MSAA sample count for the swapchain is 1. Alpha channel requested = no.\nqt_log=rhi texture atlas dimensions: 1024x1024\nrenderer=HolographicCoreV4Prototype\ngraphics_api=GraphicsApi.Direct3D11\nwindow_size=720x720\ndevice_pixel_ratio=1.25\nlogical_cpus=12\nquality=Balanced\nfps=60.31\nmeasured_seconds=7.975\nframe_count=481\nwindow_exposed=True\nframe_median_ms=16.65\nframe_p95_ms=18.11\nframe_max_ms=31.60\ncpu_percent=28.30\nrss_mib=161.96\ntop_threads_cpu_percent=27252:12.3,11632:7.8,16628:5.3\nqt_log=Total time spent on pipeline creation during the lifetime of the QRhi 0x1c4f46c9560 was 0 ms\n",
+    "stderr": ""
+  }
+]
