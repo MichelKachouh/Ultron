@@ -1,0 +1,7 @@
+{
+  "command": "python -m unittest -q",
+  "returncode": 0,
+  "phase5_test_count": 64,
+  "stdout": "\nULTRON: \n\nULTRON: Access was denied.\n[Total response time: 0.00s]\n\nULTRON: \n\nULTRON: Windows details returned.\n[Total response time: 0.00s]\n\nULTRON: \n\nULTRON: Both results received.\n[Total response time: 0.00s]\n\nULTRON: Hello\n[Response time: 0.00s]\n\nULTRON: \n\nULTRON: That tool is unavailable.\n[Total response time: 0.00s]\n\nULTRON: \n\nULTRON: done\n[Total response time: 0.00s]\n\nULTRON: \n\nULTRON: denied\n[Total response time: 0.00s]\n\nULTRON: first\n",
+  "stderr": "----------------------------------------------------------------------\nRan 101 tests in 5.648s\n\nOK\n"
+}

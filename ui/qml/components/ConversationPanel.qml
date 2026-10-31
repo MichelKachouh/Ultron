@@ -34,7 +34,7 @@ Panel {
             Text { anchors.centerIn: parent; visible: messagesView.count===0; text: "AWAITING DIRECTIVE\nSECURE CHANNEL READY"; horizontalAlignment:Text.AlignHCenter; color:"#3f494f"; font.family:Theme.mono; font.pixelSize:10; font.letterSpacing:1.5 }
         }
         TextArea {
-            id: composer; Layout.fillWidth: true; Layout.preferredHeight: 80; placeholderText: ultron.busy ? "ULTRON IS PROCESSING..." : "ENTER DIRECTIVE..."; enabled: !ultron.busy
+            id: composer; Layout.fillWidth: true; Layout.preferredHeight: 80; placeholderText: ultron.state === "listening" ? (ultron.voiceTranscript || "LISTENING...") : ultron.busy ? "ULTRON IS PROCESSING..." : "ENTER DIRECTIVE..."; enabled: !ultron.busy
             color: Theme.text; placeholderTextColor: Theme.muted; wrapMode: TextEdit.Wrap; font.family: Theme.mono; font.pixelSize: 11
             background: Rectangle { color: "#0a0d0e"; border.color: composer.activeFocus ? Theme.gold : Theme.border; border.width: 1 }
             Keys.onPressed: function(event) { if(event.key===Qt.Key_Return && !(event.modifiers & Qt.ShiftModifier)) { if(text.trim()!=="") { ultron.sendMessage(text); text="" } event.accepted=true } }
@@ -43,9 +43,15 @@ Panel {
             background: Rectangle { color: parent.enabled ? "#7f2423" : "#2c2423"; border.color: Theme.crimson; radius: 2 }
             contentItem: Text { text: parent.text; color: "#f3d5cf"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
         }
-        Button { Layout.fillWidth: true; Layout.preferredHeight: 35; text: ultron.muted ? "MICROPHONE MUTED  //  VOICE UNAVAILABLE" : "MICROPHONE ARMED  //  CAPTURE UNAVAILABLE"; onClicked: ultron.toggleMute(); font.family: Theme.mono
+        RowLayout { Layout.fillWidth: true
+        Button { Layout.fillWidth: true; Layout.preferredHeight: 35; text: ultron.muted ? "MICROPHONE MUTED" : "MICROPHONE ARMED"; onClicked: ultron.toggleMute(); font.family: Theme.mono
             background: Rectangle { color: "#141718"; border.color: ultron.muted ? Theme.muted : Theme.cyan }
             contentItem: Text { text: parent.text; color: ultron.muted ? Theme.muted : Theme.cyan; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
+        }
+        Button { Layout.preferredWidth: 90; Layout.preferredHeight: 35; text: "LISTEN"; enabled: !ultron.muted && !ultron.busy; onClicked: ultron.startListening(); font.family: Theme.mono
+            background: Rectangle { color: "#141718"; border.color: parent.enabled ? Theme.cyan : Theme.muted }
+            contentItem: Text { text: parent.text; color: parent.enabled ? Theme.cyan : Theme.muted; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font: parent.font }
+        }
         }
     }
 }

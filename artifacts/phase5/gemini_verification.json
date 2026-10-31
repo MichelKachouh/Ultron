@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "stream_callbacks": 2,
+  "response": "voice streaming verified",
+  "seconds": 4.965,
+  "history_supplied": false,
+  "tool_approval": "deny all"
+}

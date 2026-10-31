@@ -1,5 +1,6 @@
 """Shared application controller for the dashboard and floating orb."""
 
+import copy
 import threading
 import time
 from datetime import datetime
@@ -15,6 +16,7 @@ from intelligence import UltronIntelligence
 from memory import MemoryLoadError, load_memory, save_memory
 from ui.models import DictListModel
 from ui.storage import ConversationStore, utc_now
+from ui.voice_bridge import VoiceBridge
 
 
 def short_time():
@@ -114,6 +116,7 @@ class ChatWorker(QRunnable):
 class DashboardController(QObject):
     stateChanged = Signal()
     mutedChanged = Signal()
+    voiceTranscriptChanged = Signal()
     reducedMotionChanged = Signal()
     busyChanged = Signal()
     statusChanged = Signal()
@@ -144,6 +147,13 @@ class DashboardController(QObject):
         self._graphics_quality = "Balanced"
         self._activities = {name: False for name in ("files", "folders", "domains", "applications", "tools", "databases", "memory", "gemini")}
         self._metric_history = {name: [] for name in ("CPU", "GPU", "RAM", "DISK", "NETWORK", "UPTIME")}
+        self._voice = VoiceBridge(self)
+        self._voice.event.connect(self._voice_event)
+        self._voice_turn = False
+        self._voice_snapshot = None
+        self._voice_transcript = ""
+        self._voice_cancelled = False
+        self._closed = False
         self._token = None
         self._assistant_buffer = ""
         self._pool = QThreadPool.globalInstance()
@@ -168,7 +178,10 @@ class DashboardController(QObject):
         self._append_log("System", "INFO", "ULTRON command interface initialized")
 
     @Property(str, notify=stateChanged)
-    def state(self): return self._state
+    def state(self): return "muted" if self._muted and self._state == "idle" else self._state
+
+    @Property(str, notify=voiceTranscriptChanged)
+    def voiceTranscript(self): return self._voice_transcript
 
     @Property(bool, notify=mutedChanged)
     def muted(self): return self._muted
@@ -212,7 +225,7 @@ class DashboardController(QObject):
     @Slot(str)
     def sendMessage(self, text):
         prompt = text.strip()
-        if not prompt or self._busy:
+        if not prompt or self._busy or self._closed:
             return
         conversation = self._current()
         if not conversation:
@@ -242,6 +255,8 @@ class DashboardController(QObject):
     def interrupt(self):
         if not self._busy:
             return
+        self._voice_cancelled = True
+        self._voice.interrupt()
         self._status = "CANCELLATION REQUESTED"
         self.statusChanged.emit()
         if self._token:
@@ -253,7 +268,69 @@ class DashboardController(QObject):
     def toggleMute(self):
         self._muted = not self._muted
         self.mutedChanged.emit()
-        self._append_log("System", "INFO", "Microphone muted" if self._muted else "Microphone interface enabled; capture service unavailable")
+        self.stateChanged.emit()
+        self._voice.mute(self._muted)
+        if self._muted and self._voice_turn:
+            self.interrupt()
+        self._append_log("System", "INFO", "Microphone muted" if self._muted else "Microphone armed; press LISTEN for one utterance")
+
+    @Slot()
+    def startListening(self):
+        if self._busy or self._muted or self._closed or not self._current():
+            return
+        self._voice_turn = True
+        self._voice_cancelled = False
+        self._voice_snapshot = copy.deepcopy(self._current())
+        self._voice_transcript = ""
+        self.voiceTranscriptChanged.emit()
+        self._set_busy(True, "listening", "PREPARING LOCAL MICROPHONE")
+        if not self._voice.listen():
+            self._voice_turn = False
+            self._voice_snapshot = None
+            self._set_busy(False, "idle", "MICROPHONE NOT AVAILABLE")
+
+    @Slot(dict)
+    def _voice_event(self, event):
+        if self._closed:
+            return
+        kind = event["kind"]
+        if kind == "partial":
+            if not self._voice_cancelled:
+                self._voice_transcript = event["text"]
+                self.voiceTranscriptChanged.emit()
+            return
+        if kind == "listening":
+            if not self._voice_cancelled:
+                self._set_busy(True, "listening", "LISTENING - SPEAK NOW")
+            return
+        cancelled = event.get("cancelled") or self._voice_cancelled
+        if event.get("error") and not cancelled:
+            self._append_log("Errors", "ERROR", "Local audio failed: " + event["error"])
+        if kind == "capture_done" and event.get("text") and not cancelled and not event.get("error"):
+            self._voice_transcript = event["text"]
+            self.voiceTranscriptChanged.emit()
+            self._set_busy(False, "idle", "TRANSCRIPT READY")
+            self.sendMessage(event["text"])
+            return
+        self._voice_turn = False
+        self._voice_snapshot = None
+        status = "VOICE CANCELLED" if cancelled else "AUDIO ERROR - CHECK MODEL / DEVICE" if event.get("error") else "SYSTEM READY" if kind == "speech_done" else "NO SPEECH DETECTED"
+        self._set_busy(False, "error" if event.get("error") and not cancelled else "idle", status)
+
+    def _rollback_voice(self):
+        item = self._current()
+        if self._voice_snapshot and item:
+            item.clear()
+            item.update(self._voice_snapshot)
+            self._title = item["title"]
+            self.titleChanged.emit()
+        self._voice_snapshot = None
+
+    def close(self):
+        self._closed = True
+        self.interrupt()
+        self._telemetry_timer.stop()
+        self._voice.close()
 
     @Slot()
     def toggleReducedMotion(self):
@@ -406,13 +483,18 @@ class DashboardController(QObject):
 
     @Slot(str)
     def _on_delta(self, text):
+        if self._closed or (self._token and self._token.cancelled):
+            return
         self._assistant_buffer += text
         self._messages_model.update_last(text=self._assistant_buffer)
         self._append_log("Network", "TRACE", "Gemini response streaming")
 
     @Slot(object)
     def _on_finished(self, answer):
+        if self._closed:
+            return
         if self._token and self._token.cancelled:
+            self._rollback_voice()
             self._messages_model.update_last(text="Operation cancelled.", kind="status")
             self._append_log("Security", "INFO", "Operation cancellation confirmed")
         elif answer:
@@ -421,16 +503,33 @@ class DashboardController(QObject):
             if item:
                 item["messages"].append({"role": "model", "text": answer, "timestamp": utc_now()})
                 item["updated_at"] = utc_now()
-                self.store.save()
+                try:
+                    self.store.save()
+                except (OSError, ValueError):
+                    self._rollback_voice()
+                    self._on_failed("Conversation could not be saved; existing file preserved.")
+                    return
+            self._voice_snapshot = None
             self._append_log("Network", "INFO", "Gemini response completed")
         else:
+            self._rollback_voice()
             self._messages_model.update_last(text="No response was generated.", kind="error")
             self._append_log("Errors", "ERROR", "Gemini response failed")
+        if self._voice_turn and answer and not self._voice_cancelled and not self._muted:
+            self._set_busy(True, "speaking", "SPEAKING - INTERRUPT TO STOP")
+            if self._voice.speak(answer):
+                self.refreshConversations()
+                return
+        self._voice_turn = False
         self._set_busy(False, "idle", "SYSTEM READY")
         self.refreshConversations()
 
     @Slot(str)
     def _on_failed(self, message):
+        if self._closed:
+            return
+        self._rollback_voice()
+        self._voice_turn = False
         self._messages_model.update_last(text=message, kind="error")
         self._set_busy(False, "error", "REQUEST FAILED")
         self._append_log("Errors", "ERROR", message)

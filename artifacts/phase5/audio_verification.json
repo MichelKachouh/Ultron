@@ -1,0 +1,22 @@
+{
+  "model_load_seconds": 0.529,
+  "synthesized_seconds": 4.015,
+  "recognition_seconds": 0.831,
+  "known_sentence_transcript": "hello computer please tell me the current system status",
+  "vad_pipeline": {
+    "valid": true,
+    "endpoint": true,
+    "transcript": "hello computer please tell me the current system status"
+  },
+  "microphone": {
+    "frames": 48,
+    "rms": 6.5e-05,
+    "statuses": [],
+    "cancelled_seconds": 0.479
+  },
+  "speaker": {
+    "process_completed": true,
+    "cancelled_seconds": 1.116,
+    "audibility_verified": false
+  }
+}

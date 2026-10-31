@@ -63,6 +63,9 @@ class UltronIntelligence:
             }
         ]
 
+        if cancellation_token and cancellation_token.cancelled:
+            return None
+        stream = final_stream = None
         response_text = ""
         tool_requests = []
         model_parts = []
@@ -81,6 +84,7 @@ class UltronIntelligence:
                 ),
                 self.audit_logger,
                 correlation_id,
+                cancellation_token=cancellation_token,
             )
 
             print("\nULTRON: ", end="", flush=True)
@@ -106,6 +110,9 @@ class UltronIntelligence:
                             tool_requests.append(part.function_call)
 
             print()
+
+            if cancellation_token and cancellation_token.cancelled:
+                return None
 
             # Process Gemini tool requests.
             if tool_requests:
@@ -149,6 +156,9 @@ class UltronIntelligence:
 
                 print("\nULTRON: ", end="", flush=True)
 
+                if cancellation_token and cancellation_token.cancelled:
+                    return None
+
                 # Second request: no additional tools exposed.
                 final_stream = self.retry_policy.stream(
                     lambda: self.client.models.generate_content_stream(
@@ -158,6 +168,7 @@ class UltronIntelligence:
                     ),
                     self.audit_logger,
                     correlation_id,
+                    cancellation_token=cancellation_token,
                 )
 
                 for chunk in final_stream:
@@ -175,6 +186,8 @@ class UltronIntelligence:
                 elapsed = time.perf_counter() - start_time
                 print(f"[Total response time: {elapsed:.2f}s]")
 
+                if cancellation_token and cancellation_token.cancelled:
+                    return None
                 if not final_text.strip():
                     print("ULTRON: No final response was generated.")
                     return None
@@ -200,6 +213,12 @@ class UltronIntelligence:
             self.audit_logger.emit("network.request_failed", correlation_id=correlation_id, error_code="connection_error")
             print("\nULTRON: Unable to connect to Gemini.")
             return None
+
+        finally:
+            for active in (stream, final_stream):
+                close = getattr(active, "close", None)
+                if close:
+                    close()
 
     def close(self):
         self.client.close()

@@ -20,5 +20,9 @@ def run():
     qml_path = Path(__file__).resolve().parent / "qml" / "Main.qml"
     engine.load(QUrl.fromLocalFile(str(qml_path)))
     if not engine.rootObjects():
+        controller.close()
         return 1
-    return app.exec()
+    try:
+        return app.exec()
+    finally:
+        controller.close()

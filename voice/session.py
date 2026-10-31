@@ -9,6 +9,8 @@ from voice.speech import (
     SpeechSynthesisEngine,
 )
 from voice.states import VoiceState
+from voice.approval import DenyVoiceApproval
+from config import GEMINI_TIMEOUT_SECONDS
 
 
 class VoiceCancellationToken:
@@ -29,6 +31,8 @@ class VoiceSession:
         intelligence,
         model_path,
         event_callback=None,
+        approval_adapter=None,
+        microphone=None, recognizer=None, speaker=None,
     ):
         self.intelligence = intelligence
 
@@ -40,9 +44,10 @@ class VoiceSession:
             event_callback=event_callback
         )
 
-        self.microphone = AudioCapture(self.controller)
-        self.recognizer = SpeechRecognitionEngine(model_path)
-        self.speaker = SpeechSynthesisEngine()
+        self.approval_adapter = approval_adapter or DenyVoiceApproval()
+        self.microphone = microphone or AudioCapture(self.controller)
+        self.recognizer = recognizer or SpeechRecognitionEngine(model_path)
+        self.speaker = speaker or SpeechSynthesisEngine()
 
         self._lock = threading.RLock()
         self._worker = None
@@ -89,16 +94,12 @@ class VoiceSession:
             self.controller.set_state(VoiceState.LISTENING)
             self.controller.emit("voice.listening_started")
 
-            audio = self.microphone.record_utterance(
-                stop_event
+            transcript = self.recognizer.listen(
+                self.microphone, stop_event,
+                lambda text: self.controller.emit("voice.transcript_partial", text=text)
+                if not token.cancelled else None,
             )
-
             self.controller.emit("voice.listening_stopped")
-
-            if token.cancelled or not audio:
-                return
-
-            transcript = self.recognizer.transcribe(audio)
 
             if token.cancelled or not transcript:
                 return
@@ -128,6 +129,7 @@ class VoiceSession:
             response = self.intelligence.respond(
                 user_input=transcript,
                 history=self.history,
+                approval_adapter=self.approval_adapter,
                 cancellation_token=token,
                 stream_callback=on_stream,
             )
@@ -149,8 +151,15 @@ class VoiceSession:
 
             # Save first, then update in-memory history.
             # If saving fails, do not report a successful turn.
-            save_memory(updated_history)
-            self.history = updated_history
+            # Cancellation and persistence have one commit boundary. Cancellation
+            # after this boundary stops playback but retains the completed answer.
+            with self._lock:
+                if token.cancelled:
+                    return
+                if load_memory() != self.history:
+                    raise RuntimeError("Memory changed during voice turn; refusing to overwrite")
+                save_memory(updated_history)
+                self.history = updated_history
 
             if token.cancelled:
                 return
@@ -187,14 +196,13 @@ class VoiceSession:
                     error_type=type(error).__name__
                 )
 
-                print(
-                    f"Voice error: "
-                    f"{type(error).__name__}: {error}"
-                )
+                # Do not print transcript, credentials, or provider exception bodies.
 
         finally:
-            self.speaker.stop()
-            self.controller.reset()
+            try:
+                self.speaker.stop()
+            finally:
+                self.controller.reset()
 
     def interrupt(self):
         with self._lock:
@@ -227,8 +235,12 @@ class VoiceSession:
 
         self.interrupt()
 
+        if worker is threading.current_thread():
+            return
         if worker and worker.is_alive():
-            worker.join(timeout=10)
+            # A synchronous SDK read observes cancellation at its next chunk or
+            # configured timeout. Do not abandon a non-daemon worker after 10s.
+            worker.join(timeout=GEMINI_TIMEOUT_SECONDS + 5)
 
             if worker.is_alive():
                 raise RuntimeError(
@@ -236,6 +248,7 @@ class VoiceSession:
                 )
 
         self.speaker.close()
+        self.recognizer = None
 
     def get_status(self):
         return {

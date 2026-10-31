@@ -1,12 +1,14 @@
 
 from pathlib import Path
+import argparse
+import os
 
 from intelligence import UltronIntelligence
 from memory import MemoryLoadError
 from voice.session import VoiceSession
 
 
-MODEL_PATH = Path("models") / "vosk-en"
+MODEL_PATH = Path(__file__).resolve().parent / "models" / "vosk-en"
 
 
 def display_event(event):
@@ -35,12 +37,22 @@ def display_event(event):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="ULTRON local voice console")
+    parser.add_argument("--model", default=os.getenv("ULTRON_VOSK_MODEL", str(MODEL_PATH)))
+    parser.add_argument("--device", default=os.getenv("ULTRON_INPUT_DEVICE"))
+    parser.add_argument("--devices", action="store_true", help="List inputs without loading Gemini or Vosk")
+    args = parser.parse_args()
+    if args.devices:
+        from voice.audio import AudioCapture
+        from voice.controller import VoiceController
+        print(AudioCapture(VoiceController()).list_devices())
+        return
     print("=" * 45)
-    print("ULTRON — PHASE 5 VOICE PROTOTYPE")
+    print("ULTRON - PHASE 5 VOICE")
     print("=" * 45)
 
-    if not MODEL_PATH.is_dir():
-        print(f"Missing speech model: {MODEL_PATH}")
+    if not Path(args.model).is_dir():
+        print(f"Missing speech model: {args.model}")
         return
 
     try:
@@ -52,9 +64,10 @@ def main():
     try:
         session = VoiceSession(
             intelligence=intelligence,
-            model_path=MODEL_PATH,
+            model_path=args.model,
             event_callback=display_event,
         )
+        session.microphone.device = int(args.device) if args.device and args.device.isdigit() else args.device
 
     except MemoryLoadError as error:
         print(f"ULTRON: {error}")
@@ -62,10 +75,16 @@ def main():
         intelligence.close()
         return
 
+    except ImportError:
+        print("Install optional voice dependencies: python -m pip install -r requirements-voice.txt")
+        intelligence.close()
+        return
+
     except Exception:
         intelligence.close()
         raise
 
+    print("\nStandalone voice denies tools. Use the desktop for explicit tool approvals.")
     print("\nCommands:")
     print("  listen   - Activate microphone")
     print("  mute     - Mute and stop listening")

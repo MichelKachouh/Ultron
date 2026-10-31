@@ -36,16 +36,24 @@ class NetworkRetryPolicy:
                 base = min(self.max_delay, self.initial_delay * (2 ** (attempt - 1)))
                 self._sleep(base + (self._random() * self.jitter))
 
-    def stream(self, operation, audit_logger, correlation_id):
+    def stream(self, operation, audit_logger, correlation_id, cancellation_token=None):
         """Retry only before the first streamed item to prevent duplicate output."""
         for attempt in range(1, self.attempts + 1):
+            if cancellation_token and cancellation_token.cancelled:
+                return
             emitted = False
+            source = None
             try:
-                for item in operation():
+                source = operation()
+                for item in source:
+                    if cancellation_token and cancellation_token.cancelled:
+                        return
                     emitted = True
                     yield item
                 return
             except Exception as error:
+                if cancellation_token and cancellation_token.cancelled:
+                    return
                 transient = is_transient_error(error)
                 if emitted or not transient or attempt >= self.attempts:
                     code = "stream_interrupted" if emitted else ("transient_exhausted" if transient else "non_transient")
@@ -53,4 +61,15 @@ class NetworkRetryPolicy:
                     raise
                 audit_logger.emit("network.request_retried", correlation_id=correlation_id, attempt=attempt, error_code="transient")
                 base = min(self.max_delay, self.initial_delay * (2 ** (attempt - 1)))
-                self._sleep(base + (self._random() * self.jitter))
+                delay = base + (self._random() * self.jitter)
+                if cancellation_token:
+                    while delay > 0 and not cancellation_token.cancelled:
+                        step = min(.05, delay)
+                        self._sleep(step)
+                        delay -= step
+                else:
+                    self._sleep(delay)
+            finally:
+                close = getattr(source, "close", None)
+                if close:
+                    close()
