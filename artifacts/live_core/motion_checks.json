@@ -61,7 +61,7 @@
     "active_scale": 1.3460789606167824,
     "unavailable_scale": 1.0260789606167824
   },
-  "reduced_motion_and_mute_freeze": true,
+  "reduced_motion_freezes_muted_keeps_slow_motion": true,
   "qml_messages": [],
   "failures": []
 }
