@@ -62,7 +62,12 @@ class VoiceBridge(QObject):
         return self._start("capture_done", capture)
 
     def speak(self, text):
-        return self._start("speech_done", lambda stop: self.speaker.speak(text, stop))
+        def speech(stop):
+            def activity(level):
+                if not stop.is_set() and not self._closed:
+                    self.event.emit(dict(kind="speech_activity", level=level))
+            return self.speaker.speak(text, stop, on_activity=activity)
+        return self._start("speech_done", speech)
 
     def mute(self, muted):
         if muted:

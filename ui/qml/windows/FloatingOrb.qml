@@ -14,7 +14,7 @@ Window {
     Rectangle { anchors.fill: parent; color: "#e607090a"; border.color: Theme.goldDim; radius: width/2; scale: orbWindow.materialized?1:0; opacity: orbWindow.materialized?1:0
         Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: 350 } }
-        HolographicCore { anchors.fill: parent; anchors.margins: 14; coreState: ultron.state; reducedMotion: ultron.reducedMotion; quality: "Low" }
+        HolographicCore { active: orbWindow.visible; anchors.fill: parent; anchors.margins: 14; coreState: ultron.state; reducedMotion: ultron.reducedMotion; quality: "Low"; renderer: ultron.graphicsRenderer; speechLevel: ultron.speechActivity; audioAvailable: ultron.speechActivityAvailable }
         MouseArea { anchors.fill: parent; onDoubleClicked: { orbWindow.hideOrb(); orbWindow.expandRequested() } }
     }
 }

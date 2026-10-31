@@ -24,8 +24,9 @@ Item {
             property real angle:(index*45-90)*Math.PI/180
             property bool active:Boolean(nodes.activities[category.key])
             property bool expanded:false
-            x:parent.width/2+Math.cos(angle)*parent.width*.43-width/2
-            y:parent.height/2+Math.sin(angle)*parent.height*.42-height/2
+            objectName: "activityNode_" + category.key
+            x:parent.width/2+Math.cos(angle)*Math.min(parent.width*.43,(parent.width-width)/2-8)-width/2
+            y:parent.height/2+Math.sin(angle)*Math.min(parent.height*.42,(parent.height-height)/2-8)-height/2
             width:expanded?160:112;height:expanded?43:25
             Canvas { id:path;anchors.fill:parent
                 Connections{target:node;function onActiveChanged(){path.requestPaint()}}

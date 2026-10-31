@@ -1,12 +1,13 @@
 """Shared application controller for the dashboard and floating orb."""
 
 import copy
+import math
 import threading
 import time
 from datetime import datetime
 
 import psutil
-from PySide6.QtCore import QObject, Property, QRunnable, QThreadPool, QTimer, Signal, Slot
+from PySide6.QtCore import QObject, Property, QRunnable, QThreadPool, QTimer, QSettings, Signal, Slot
 
 from approval import DecisionResult
 from audit import AuditLogger
@@ -123,6 +124,8 @@ class DashboardController(QObject):
     titleChanged = Signal()
     pendingApprovalChanged = Signal()
     graphicsQualityChanged = Signal()
+    graphicsRendererChanged = Signal()
+    speechActivityChanged = Signal()
     activitiesChanged = Signal()
     floatingOrbRequested = Signal()
     auditRecord = Signal(dict)
@@ -145,6 +148,12 @@ class DashboardController(QObject):
         self._title = "New conversation"
         self._pending_approval = {}
         self._graphics_quality = "Balanced"
+        self._settings = QSettings("Project ULTRON", "ULTRON Command Interface")
+        self._graphics_renderer = self._settings.value("graphics/renderer", "Live 3D")
+        if self._graphics_renderer not in {"Live 3D", "V3.1"}:
+            self._graphics_renderer = "Live 3D"
+        self._speech_activity = 0.0
+        self._speech_activity_available = False
         self._activities = {name: False for name in ("files", "folders", "domains", "applications", "tools", "databases", "memory", "gemini")}
         self._metric_history = {name: [] for name in ("CPU", "GPU", "RAM", "DISK", "NETWORK", "UPTIME")}
         self._voice = VoiceBridge(self)
@@ -204,6 +213,20 @@ class DashboardController(QObject):
     @Property(str, notify=graphicsQualityChanged)
     def graphicsQuality(self): return self._graphics_quality
 
+    @Property(str, notify=graphicsRendererChanged)
+    def graphicsRenderer(self): return self._graphics_renderer
+
+    @Property(float, notify=speechActivityChanged)
+    def speechActivity(self): return self._speech_activity
+
+    @Property(bool, notify=speechActivityChanged)
+    def speechActivityAvailable(self): return self._speech_activity_available
+
+    def _clear_speech_activity(self):
+        self._speech_activity = 0.0
+        self._speech_activity_available = False
+        self.speechActivityChanged.emit()
+
     @Property("QVariantMap", notify=activitiesChanged)
     def activities(self): return self._activities
 
@@ -256,6 +279,7 @@ class DashboardController(QObject):
         if not self._busy:
             return
         self._voice_cancelled = True
+        self._clear_speech_activity()
         self._voice.interrupt()
         self._status = "CANCELLATION REQUESTED"
         self.statusChanged.emit()
@@ -272,6 +296,8 @@ class DashboardController(QObject):
         self._voice.mute(self._muted)
         if self._muted and self._voice_turn:
             self.interrupt()
+        if self._muted:
+            self._clear_speech_activity()
         self._append_log("System", "INFO", "Microphone muted" if self._muted else "Microphone armed; press LISTEN for one utterance")
 
     @Slot()
@@ -294,6 +320,14 @@ class DashboardController(QObject):
         if self._closed:
             return
         kind = event["kind"]
+        if kind == "speech_activity":
+            if self._state == "speaking" and not self._voice_cancelled and not self._muted:
+                level = event.get("level", 0)
+                if isinstance(level, (int, float)) and math.isfinite(level):
+                    self._speech_activity = max(0.0, min(1.0, level))
+                    self._speech_activity_available = True
+                    self.speechActivityChanged.emit()
+            return
         if kind == "partial":
             if not self._voice_cancelled:
                 self._voice_transcript = event["text"]
@@ -314,6 +348,7 @@ class DashboardController(QObject):
             return
         self._voice_turn = False
         self._voice_snapshot = None
+        self._clear_speech_activity()
         status = "VOICE CANCELLED" if cancelled else "AUDIO ERROR - CHECK MODEL / DEVICE" if event.get("error") else "SYSTEM READY" if kind == "speech_done" else "NO SPEECH DETECTED"
         self._set_busy(False, "error" if event.get("error") and not cancelled else "idle", status)
 
@@ -344,6 +379,15 @@ class DashboardController(QObject):
         self._graphics_quality = quality
         self.graphicsQualityChanged.emit()
         self._append_log("System", "INFO", f"Graphics quality set to {quality}")
+
+    @Slot(str)
+    def setGraphicsRenderer(self, renderer):
+        if renderer not in {"Live 3D", "V3.1"} or renderer == self._graphics_renderer:
+            return
+        self._graphics_renderer = renderer
+        self._settings.setValue("graphics/renderer", renderer)
+        self.graphicsRendererChanged.emit()
+        self._append_log("System", "INFO", f"Core renderer set to {renderer}")
 
     @Slot(str, str)
     def decideApproval(self, request_id, outcome):
@@ -548,12 +592,21 @@ class DashboardController(QObject):
         self._pending_approval = {}
         self.pendingApprovalChanged.emit()
         if self._busy:
-            self._state = "tool"
+            self._state = "thinking"
             self.stateChanged.emit()
 
     @Slot(dict)
     def _audit_event(self, record):
         event = record.get("event", "event")
+        # Only dispatcher execution events mean a tool is actually running.
+        # Clearing an approval (including denial) must not imply execution.
+        if self._busy and event == "tool.execution_started":
+            self._state = "tool"
+            self.stateChanged.emit()
+        elif self._busy and self._state == "tool" and event in {
+                "tool.execution_completed", "tool.execution_failed", "tool.execution_cancelled", "tool.execution_timed_out"}:
+            self._state = "thinking"
+            self.stateChanged.emit()
         if event.startswith("tool"):
             category = "Tools"
             self._pulse_activity("tools")
@@ -592,6 +645,8 @@ class DashboardController(QObject):
         self._logs_model.append({"timestamp": short_time(), "category": category, "severity": severity, "message": message})
 
     def _set_busy(self, busy, state, status):
+        if state != "speaking":
+            self._clear_speech_activity()
         self._busy = busy
         self.busyChanged.emit()
         self._state = state

@@ -89,8 +89,9 @@ def main():
             before=state();advance(1);assert before==state()
             orb.setProperty("reducedMotion",False)
             orb.setProperty("coreState","muted")
-            before=state();advance(1);assert before==state()
-            results["reduced_motion_and_mute_freeze"]=True
+            before=state();advance(1);after=state()
+            assert 0 < after[0]-before[0] < 10
+            results["reduced_motion_freezes_muted_keeps_slow_motion"]=True
             assert not any("failed" in message.lower() or message.startswith("file:") for message in messages),messages
             results["qml_messages"]=messages
         except Exception as exc:

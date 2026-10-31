@@ -75,6 +75,33 @@ try { $synth.Speak([Console]::In.ReadToEnd()) }
 finally { $synth.Dispose() }
 """
 
+# The existing Windows output path supplies real viseme/silence events, not
+# a PCM amplitude meter. Keep text exclusively on stdin, never in shell code.
+TTS_ACTIVITY_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::InputEncoding = New-Object System.Text.UTF8Encoding
+Add-Type -AssemblyName System.Speech
+$synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
+try {
+    Register-ObjectEvent -InputObject $synth -EventName VisemeReached -SourceIdentifier UltronViseme | Out-Null
+    $prompt = $synth.SpeakAsync([Console]::In.ReadToEnd())
+    do {
+        foreach ($eventItem in @(Get-Event -SourceIdentifier UltronViseme -ErrorAction SilentlyContinue)) {
+            [Console]::Out.WriteLine([int]$eventItem.SourceEventArgs.Viseme)
+            [Console]::Out.Flush()
+            Remove-Event -EventIdentifier $eventItem.EventIdentifier
+        }
+        Start-Sleep -Milliseconds 20
+    } while (-not $prompt.IsCompleted)
+    if ($prompt.Exception) { throw $prompt.Exception }
+} finally {
+    [Console]::Out.WriteLine(0)
+    [Console]::Out.Flush()
+    Unregister-Event -SourceIdentifier UltronViseme -ErrorAction SilentlyContinue
+    $synth.Dispose()
+}
+"""
+
 
 class SpeechSynthesisEngine:
     def __init__(self):
@@ -83,7 +110,7 @@ class SpeechSynthesisEngine:
         self._speaking = threading.Lock()
         self._closed = False
 
-    def speak(self, text, cancel_event=None):
+    def speak(self, text, cancel_event=None, on_activity=None):
         if not text or not text.strip():
             return
         if not self._speaking.acquire(blocking=False):
@@ -94,11 +121,17 @@ class SpeechSynthesisEngine:
                 if self._closed or (cancel_event and cancel_event.is_set()):
                     return
                 executable = Path(os.environ.get("SystemRoot", r"C:\Windows"))/"System32/WindowsPowerShell/v1.0/powershell.exe"
-                process = subprocess.Popen([str(executable), "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", TTS_SCRIPT],
-                    stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                process = subprocess.Popen([str(executable), "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", TTS_ACTIVITY_SCRIPT if on_activity else TTS_SCRIPT],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE if on_activity else subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL if on_activity else subprocess.PIPE,
                     text=True, encoding="utf-8", creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
                 self._process = process
             payload = text[:20000]
+            if on_activity:
+                self._stream_activity(process, payload, cancel_event, on_activity)
+                if process.returncode and not (cancel_event and cancel_event.is_set()):
+                    raise RuntimeError("Windows speech synthesis failed")
+                return
             deadline = time.monotonic()+300
             while True:
                 if cancel_event and cancel_event.is_set():
@@ -117,12 +150,61 @@ class SpeechSynthesisEngine:
             try:
                 if process:
                     self.stop()
-                    process.communicate(timeout=2)
+                    if not on_activity:
+                        process.communicate(timeout=2)
             finally:
                 with self._lock:
                     if self._process is process:
                         self._process = None
                 self._speaking.release()
+
+    def _stream_activity(self, process, payload, cancel_event, callback):
+        def notify(level):
+            try:
+                callback(level)
+            except Exception:
+                pass  # A visual observer must not break speech output.
+
+        def read_activity():
+            try:
+                for line in iter(lambda: process.stdout.readline(64), ""):
+                    try:
+                        viseme = int(line.strip())
+                    except ValueError:
+                        continue
+                    if 0 <= viseme <= 21 and not (cancel_event and cancel_event.is_set()):
+                        notify(0.0 if viseme == 0 else 1.0)
+            finally:
+                process.stdout.close()
+
+        reader = threading.Thread(target=read_activity, name="UltronSpeechActivity", daemon=False)
+        reader.start()
+        deadline = time.monotonic() + 300
+        try:
+            process.stdin.write(payload)
+            process.stdin.close()
+            while process.poll() is None:
+                if cancel_event and cancel_event.is_set():
+                    self.stop()
+                    break
+                if time.monotonic() > deadline:
+                    self.stop()
+                    raise TimeoutError("Speech synthesis timed out")
+                time.sleep(.02)
+        except (BrokenPipeError, OSError):
+            if not (cancel_event and cancel_event.is_set()):
+                raise
+        finally:
+            self.stop()
+            try:
+                if not process.stdin.closed:
+                    process.stdin.close()
+            except OSError:
+                pass  # Cancellation can close the child while stdin flushes.
+            reader.join(timeout=3)
+            notify(0.0)
+            if reader.is_alive():
+                raise RuntimeError("Speech activity reader did not stop")
 
     def stop(self):
         with self._lock:
