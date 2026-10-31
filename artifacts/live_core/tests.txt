@@ -1,0 +1,146 @@
+
+ULTRON:
+
+ULTRON: Access was denied.
+[Total response time: 0.00s]
+
+ULTRON:
+
+ULTRON: Windows details returned.
+[Total response time: 0.00s]
+
+ULTRON:
+
+ULTRON: Both results received.
+[Total response time: 0.00s]
+
+ULTRON: Hello
+[Response time: 0.00s]
+
+ULTRON:
+
+ULTRON: That tool is unavailable.
+[Total response time: 0.00s]
+
+ULTRON:
+
+ULTRON: done
+[Total response time: 0.00s]
+
+ULTRON:
+
+ULTRON: denied
+[Total response time: 0.00s]
+
+ULTRON: first
+test_seeded_compilation_preserves_original_generator (test_holographic_v4.V4GeometryTests.test_seeded_compilation_preserves_original_generator) ... ok
+test_segments_reconstruct_endpoints_in_three_dimensions (test_holographic_v4.V4GeometryTests.test_segments_reconstruct_endpoints_in_three_dimensions) ... ok
+test_real_sample_timing_and_end_of_audio (test_live_core.AudioEnvelopeTests.test_real_sample_timing_and_end_of_audio) ... ok
+test_silence_and_known_rms (test_live_core.AudioEnvelopeTests.test_silence_and_known_rms) ... ok
+test_unsupported_audio_is_not_misread_as_amplitude (test_live_core.AudioEnvelopeTests.test_unsupported_audio_is_not_misread_as_amplitude) ... ok
+test_committed_tables_use_supported_qt_attributes (test_live_core.LiveGeometryTests.test_committed_tables_use_supported_qt_attributes) ... ok
+test_partition_preserves_every_seeded_component (test_live_core.LiveGeometryTests.test_partition_preserves_every_seeded_component) ... ok
+test_approval_is_bound_to_exact_request_and_single_use (test_phase3.ApprovalStateTests.test_approval_is_bound_to_exact_request_and_single_use) ... ok
+test_approval_timeout_never_executes (test_phase3.ApprovalStateTests.test_approval_timeout_never_executes) ... ok
+test_cancelled_approval_never_executes (test_phase3.ApprovalStateTests.test_cancelled_approval_never_executes) ... ok
+test_expired_approval_fails_closed (test_phase3.ApprovalStateTests.test_expired_approval_fails_closed) ... ok
+test_unknown_decision_fails (test_phase3.ApprovalStateTests.test_unknown_decision_fails) ... ok
+test_audit_events_are_structured_and_redacted (test_phase3.ControlAndAuditTests.test_audit_events_are_structured_and_redacted) ... ok
+test_audit_sink_failure_cannot_bypass_or_break_authorization (test_phase3.ControlAndAuditTests.test_audit_sink_failure_cannot_bypass_or_break_authorization) ... ok
+test_execution_timeout_is_distinct (test_phase3.ControlAndAuditTests.test_execution_timeout_is_distinct) ... ok
+test_in_progress_cooperative_cancellation (test_phase3.ControlAndAuditTests.test_in_progress_cooperative_cancellation) ... ok
+test_corrupted_memory_is_not_silently_overwritten (test_phase3.MemorySecurityTests.test_corrupted_memory_is_not_silently_overwritten) ... ok
+test_existing_memory_format_round_trips (test_phase3.MemorySecurityTests.test_existing_memory_format_round_trips) ... ok
+test_non_transient_error_is_not_retried (test_phase3.NetworkRetryTests.test_non_transient_error_is_not_retried) ... ok
+test_stream_is_not_replayed_after_output (test_phase3.NetworkRetryTests.test_stream_is_not_replayed_after_output) ... ok
+test_stream_retries_only_before_output (test_phase3.NetworkRetryTests.test_stream_retries_only_before_output) ... ok
+test_transient_retries_are_bounded (test_phase3.NetworkRetryTests.test_transient_retries_are_bounded) ... ok
+test_approval_callback_is_used (test_tools.DispatcherTests.test_approval_callback_is_used) ... ok
+test_denial_never_executes (test_tools.DispatcherTests.test_denial_never_executes) ... ok
+test_invalid_argument_type (test_tools.DispatcherTests.test_invalid_argument_type) ... ok
+test_invalid_tool_name (test_tools.DispatcherTests.test_invalid_tool_name) ... ok
+test_missing_required_argument (test_tools.DispatcherTests.test_missing_required_argument) ... ok
+test_tool_exception_is_structured (test_tools.DispatcherTests.test_tool_exception_is_structured) ... ok
+test_unexpected_argument (test_tools.DispatcherTests.test_unexpected_argument) ... ok
+test_unknown_tool_is_rejected_without_approval (test_tools.DispatcherTests.test_unknown_tool_is_rejected_without_approval) ... ok
+test_valid_registered_tool_execution (test_tools.DispatcherTests.test_valid_registered_tool_execution) ... ok
+test_automatic_execution_is_disabled (test_tools.GeminiIntegrationTests.test_automatic_execution_is_disabled) ... ok
+test_denial_result_is_returned_to_model (test_tools.GeminiIntegrationTests.test_denial_result_is_returned_to_model) ... ok
+test_function_call_routes_through_dispatcher (test_tools.GeminiIntegrationTests.test_function_call_routes_through_dispatcher) ... ok
+test_function_response_construction (test_tools.GeminiIntegrationTests.test_function_response_construction) ... ok
+test_multiple_function_calls_are_batched (test_tools.GeminiIntegrationTests.test_multiple_function_calls_are_batched) ... ok
+test_normal_response_behavior (test_tools.GeminiIntegrationTests.test_normal_response_behavior) ... ok
+test_unknown_call_is_returned_to_model_not_executed (test_tools.GeminiIntegrationTests.test_unknown_call_is_returned_to_model_not_executed) ... ok
+test_conversations_keep_independent_context (test_ui.ConversationStoreTests.test_conversations_keep_independent_context) ... ok
+test_invalid_store_is_not_overwritten (test_ui.ConversationStoreTests.test_invalid_store_is_not_overwritten) ... ok
+test_dict_model_updates_streaming_tail (test_ui.UiModelTests.test_dict_model_updates_streaming_tail) ... ok
+test_ui_approval_bridge_submits_bound_decision (test_ui.UiModelTests.test_ui_approval_bridge_submits_bound_decision) ... ok
+test_repeated_cancel (test_voice.TestCancellation.test_repeated_cancel) ... ok
+test_token_cancel (test_voice.TestCancellation.test_token_cancel) ... ok
+test_token_initial_state (test_voice.TestCancellation.test_token_initial_state) ... ok
+test_error_recovery (test_voice.TestVoiceController.test_error_recovery) ... ok
+test_event_emitted (test_voice.TestVoiceController.test_event_emitted) ... ok
+test_event_structure (test_voice.TestVoiceController.test_event_structure) ... ok
+test_initial_state (test_voice.TestVoiceController.test_initial_state) ... ok
+test_invalid_state_type (test_voice.TestVoiceController.test_invalid_state_type) ... ok
+test_invalid_transition (test_voice.TestVoiceController.test_invalid_transition) ... ok
+test_microphone_muted_by_default (test_voice.TestVoiceController.test_microphone_muted_by_default) ... ok
+test_mute (test_voice.TestVoiceController.test_mute) ... ok
+test_reset (test_voice.TestVoiceController.test_reset) ... ok
+test_same_state (test_voice.TestVoiceController.test_same_state) ... ok
+test_unmute (test_voice.TestVoiceController.test_unmute) ... ok
+test_valid_transition (test_voice.TestVoiceController.test_valid_transition) ... ok
+test_bad_frame_rejected (test_voice_pipeline.AudioTests.test_bad_frame_rejected) ... ok
+test_cancel_mid_capture_discards_audio (test_voice_pipeline.AudioTests.test_cancel_mid_capture_discards_audio) ... ok
+test_capture_streams_and_releases_device (test_voice_pipeline.AudioTests.test_capture_streams_and_releases_device) ... ok
+test_muted_and_precancelled_never_open (test_voice_pipeline.AudioTests.test_muted_and_precancelled_never_open) ... ok
+test_noise_clicks_do_not_count_as_utterance (test_voice_pipeline.AudioTests.test_noise_clicks_do_not_count_as_utterance) ... ok
+test_overflow_discards_and_closes (test_voice_pipeline.AudioTests.test_overflow_discards_and_closes) ... ok
+test_partial_callback_failure_closes (test_voice_pipeline.AudioTests.test_partial_callback_failure_closes) ... ok
+test_preroll_onset_and_endpoint (test_voice_pipeline.AudioTests.test_preroll_onset_and_endpoint) ... ok
+test_real_vad_silence (test_voice_pipeline.AudioTests.test_real_vad_silence) ... ok
+test_time_limit_does_not_submit_truncated_command (test_voice_pipeline.AudioTests.test_time_limit_does_not_submit_truncated_command) ... ok
+test_cancel_discards_final_and_skips_recognizer (test_voice_pipeline.RecognitionTests.test_cancel_discards_final_and_skips_recognizer) ... ok
+test_missing_model (test_voice_pipeline.RecognitionTests.test_missing_model) ... ok
+test_segment_results_are_not_lost (test_voice_pipeline.RecognitionTests.test_segment_results_are_not_lost) ... ok
+test_busy_mute_and_close (test_voice_pipeline.SessionTests.test_busy_mute_and_close) ... ok
+test_cancel_during_playback_keeps_completed_memory (test_voice_pipeline.SessionTests.test_cancel_during_playback_keeps_completed_memory) ... ok
+test_cancel_during_response_never_saves_or_speaks (test_voice_pipeline.SessionTests.test_cancel_during_response_never_saves_or_speaks) ... ok
+test_capture_error_recovers_to_idle (test_voice_pipeline.SessionTests.test_capture_error_recovers_to_idle) ... ok
+test_completed_turn_persists_and_speaks (test_voice_pipeline.SessionTests.test_completed_turn_persists_and_speaks) ... ok
+test_empty_recognition_never_calls_gemini (test_voice_pipeline.SessionTests.test_empty_recognition_never_calls_gemini) ... ok
+test_existing_memory_is_not_truncated (test_voice_pipeline.SessionTests.test_existing_memory_is_not_truncated) ... ok
+test_explicit_adapter_approval_still_goes_through_dispatcher (test_voice_pipeline.SessionTests.test_explicit_adapter_approval_still_goes_through_dispatcher) ... ok
+test_external_memory_change_is_not_overwritten (test_voice_pipeline.SessionTests.test_external_memory_change_is_not_overwritten) ... ok
+test_initial_corruption_is_preserved (test_voice_pipeline.SessionTests.test_initial_corruption_is_preserved) ... ok
+test_save_failure_keeps_history_and_no_success_event (test_voice_pipeline.SessionTests.test_save_failure_keeps_history_and_no_success_event) ... ok
+test_tool_call_cannot_bypass_default_denial (test_voice_pipeline.SessionTests.test_tool_call_cannot_bypass_default_denial) ... ok
+test_cancel_before_network (test_voice_pipeline.StreamCancellationTests.test_cancel_before_network) ... ok
+test_midstream_error_closes_source_without_retry (test_voice_pipeline.StreamCancellationTests.test_midstream_error_closes_source_without_retry) ... ok
+test_retry_backoff_stops_on_cancel (test_voice_pipeline.StreamCancellationTests.test_retry_backoff_stops_on_cancel) ... ok
+test_stream_is_closed_after_cancellation (test_voice_pipeline.StreamCancellationTests.test_stream_is_closed_after_cancellation) ... ok
+test_cancel_event_terminates_blocked_speech (test_voice_pipeline.SynthesisTests.test_cancel_event_terminates_blocked_speech) ... ok
+test_failed_process_releases_lock (test_voice_pipeline.SynthesisTests.test_failed_process_releases_lock) ... ok
+test_precancel_and_closed_do_not_launch (test_voice_pipeline.SynthesisTests.test_precancel_and_closed_do_not_launch) ... ok
+test_spawn_failure_releases_lock (test_voice_pipeline.SynthesisTests.test_spawn_failure_releases_lock) ... ok
+test_stop_kills_unresponsive_process (test_voice_pipeline.SynthesisTests.test_stop_kills_unresponsive_process) ... ok
+test_untrusted_text_only_passed_via_stdin (test_voice_pipeline.SynthesisTests.test_untrusted_text_only_passed_via_stdin) ... ok
+test_external_corruption_after_load_is_preserved (test_voice_pipeline.VoiceStoreTests.test_external_corruption_after_load_is_preserved) ... ok
+test_nested_corruption_is_rejected (test_voice_pipeline.VoiceStoreTests.test_nested_corruption_is_rejected) ... ok
+test_cancel_approval_wait_terminates_without_grant (test_voice_ui.VoiceUiTests.test_cancel_approval_wait_terminates_without_grant) ... ok
+test_cancellation_discards_pair_and_late_chunks (test_voice_ui.VoiceUiTests.test_cancellation_discards_pair_and_late_chunks) ... ok
+test_conversation_switch_blocked_while_listening (test_voice_ui.VoiceUiTests.test_conversation_switch_blocked_while_listening) ... ok
+test_corrupted_file_during_turn_blocks_speech (test_voice_ui.VoiceUiTests.test_corrupted_file_during_turn_blocks_speech) ... ok
+test_error_and_empty_capture_release_busy (test_voice_ui.VoiceUiTests.test_error_and_empty_capture_release_busy) ... ok
+test_interrupted_playback_retains_completed_answer (test_voice_ui.VoiceUiTests.test_interrupted_playback_retains_completed_answer) ... ok
+test_muted_microphone_cannot_start (test_voice_ui.VoiceUiTests.test_muted_microphone_cannot_start) ... ok
+test_muting_capture_rejects_late_transcript (test_voice_ui.VoiceUiTests.test_muting_capture_rejects_late_transcript) ... ok
+test_partial_text_never_dispatches (test_voice_ui.VoiceUiTests.test_partial_text_never_dispatches) ... ok
+test_success_persists_pair_and_speaks_then_idle (test_voice_ui.VoiceUiTests.test_success_persists_pair_and_speaks_then_idle) ... ok
+test_transcript_uses_same_chat_worker_and_approval (test_voice_ui.VoiceUiTests.test_transcript_uses_same_chat_worker_and_approval) ... ok
+test_typed_message_does_not_start_tts (test_voice_ui.VoiceUiTests.test_typed_message_does_not_start_tts) ... ok
+
+----------------------------------------------------------------------
+Ran 106 tests in 2.374s
+
+OK

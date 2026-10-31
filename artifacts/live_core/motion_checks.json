@@ -1,0 +1,67 @@
+{
+  "shell_held": {
+    "before": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "after": [
+      0.0,
+      -72.00000000000003,
+      144.00000000000006,
+      2.9999999999999942
+    ],
+    "interior_mean_pixel_change": 56.84345185185185
+  },
+  "full_rotation_degrees": 359.9999999999981,
+  "energy_only": {
+    "before": [
+      359.9999999999981,
+      -504.0000000000112,
+      1008.0000000000224,
+      21.00000000000009
+    ],
+    "after": [
+      359.9999999999981,
+      -504.0000000000112,
+      1008.0000000000224,
+      22.000000000000032
+    ],
+    "interior_mean_pixel_change": 13.352955555555555
+  },
+  "state_rates_degrees_per_second_and_energy": {
+    "idle": [
+      20.0,
+      -24.0,
+      48.0,
+      1.0
+    ],
+    "thinking": [
+      26.0,
+      -64.0,
+      125.0,
+      2.3
+    ],
+    "listening": [
+      8.0,
+      0.0,
+      15.0,
+      0.7
+    ],
+    "speaking": [
+      14.0,
+      -38.0,
+      65.0,
+      1.4
+    ]
+  },
+  "audio_drive": {
+    "silent_scale": 1.0260789606167824,
+    "active_scale": 1.3460789606167824,
+    "unavailable_scale": 1.0260789606167824
+  },
+  "reduced_motion_and_mute_freeze": true,
+  "qml_messages": [],
+  "failures": []
+}
