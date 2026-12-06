@@ -22,10 +22,10 @@ Dialog {
             Text { text: "TARGET"; color: Theme.muted; font.family: Theme.mono }
             Text { text: dialog.request.target || "REDACTED"; color: Theme.text; wrapMode: Text.Wrap; Layout.fillWidth: true }
         }
-        Text { text: "Request " + (dialog.request.requestId || ""); color: Theme.muted; font.family: Theme.mono; font.pixelSize: 8 }
+        Text { text: "Request " + (dialog.request.requestId || ""); color: Theme.muted; font.family: Theme.mono; font.pixelSize: Theme.sizeCaption }
         RowLayout { Layout.fillWidth: true
-            Button { Layout.fillWidth: true; text: "DENY"; onClicked: { ultron.decideApproval(dialog.request.requestId,"deny"); dialog.close() } }
-            Button { Layout.fillWidth: true; text: "APPROVE ONCE"; onClicked: { ultron.decideApproval(dialog.request.requestId,"approve"); dialog.close() } }
+            UButton { Layout.fillWidth: true; text: "DENY"; onClicked: { ultron.decideApproval(dialog.request.requestId,"deny"); dialog.close() } }
+            UButton { Layout.fillWidth: true; text: "APPROVE ONCE"; onClicked: { ultron.decideApproval(dialog.request.requestId,"approve"); dialog.close() } }
         }
     }
 }

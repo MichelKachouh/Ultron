@@ -13,15 +13,15 @@ Dialog {
             delegate: Rectangle {
                 required property int index; required property string role; required property string text
                 width: ListView.view.width; height: 70; color: "#0b0e0f"; border.color: "#34302a"
-                Text { anchors.left: parent.left; anchors.leftMargin: 8; anchors.top: parent.top; anchors.topMargin: 6; text: role.toUpperCase()+"  #"+index; color: Theme.gold; font.family: Theme.mono; font.pixelSize: 9 }
+                Text { anchors.left: parent.left; anchors.leftMargin: 8; anchors.top: parent.top; anchors.topMargin: 6; text: role.toUpperCase()+"  #"+index; color: Theme.gold; font.family: Theme.mono; font.pixelSize: Theme.sizeLabel }
                 Text { anchors.left: parent.left; anchors.right: actions.left; anchors.margins: 8; anchors.bottom: parent.bottom; anchors.bottomMargin: 8; text: parent.text; color: Theme.text; elide: Text.ElideRight; maximumLineCount: 2; wrapMode: Text.Wrap }
                 Row { id: actions; anchors.right: parent.right; anchors.rightMargin: 4; anchors.verticalCenter: parent.verticalCenter; spacing: 3
-                    Button { text: "EDIT"; onClicked: { editIndex=index; editField.text=parent.parent.text; editDialog.open() } }
-                    Button { text: "DELETE"; onClicked: { deleteIndex=index; deleteConfirm.open() } }
+                    UButton { text: "EDIT"; onClicked: { editIndex=index; editField.text=parent.parent.text; editDialog.open() } }
+                    UButton { text: "DELETE"; onClicked: { deleteIndex=index; deleteConfirm.open() } }
                 }
             }
         }
-        Button { text: "CLOSE"; Layout.alignment: Qt.AlignRight; onClicked: memoryDialog.close() }
+        UButton { text: "CLOSE"; Layout.alignment: Qt.AlignRight; onClicked: memoryDialog.close() }
     }
     property int deleteIndex: -1
     property int editIndex: -1

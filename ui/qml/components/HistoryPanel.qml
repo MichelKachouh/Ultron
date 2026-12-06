@@ -9,35 +9,36 @@ Panel {
     property string selectedConversationId: ""
     property string selectedConversationTitle: ""
     ColumnLayout {
-        anchors.fill: parent; spacing: 6
-        TextField { id: search; Layout.fillWidth: true; placeholderText: "SEARCH ARCHIVE"; color: Theme.text; placeholderTextColor: Theme.muted; font.family: Theme.mono; background: Rectangle { color: "#0b0e0f"; border.color: Theme.border } }
+        anchors.fill: parent; spacing: 10
+        TextField { id: search; Layout.fillWidth: true; Layout.preferredHeight: Theme.controlHeight; leftPadding: 12; placeholderText: "SEARCH ARCHIVE"; color: Theme.text; placeholderTextColor: Theme.muted; font.family: Theme.mono; font.pixelSize: Theme.sizeLabel; background: Rectangle { radius: Theme.radius; color: Theme.field; border.color: search.activeFocus ? Theme.gold : Theme.border } }
         RowLayout {
             Layout.fillWidth: true
-            Button { text: "+ NEW"; onClicked: ultron.newConversation(); font.family: Theme.mono }
-            Button { text: "MEMORY"; onClicked: memoryDialog.open(); font.family: Theme.mono }
-            Item { Layout.fillWidth: true }
+            spacing: 8
+            UButton { text: "+ NEW"; onClicked: ultron.newConversation(); strong: true; Layout.fillWidth: true }
+            UButton { text: "MEMORY"; onClicked: memoryDialog.open(); Layout.fillWidth: true }
         }
         ListView {
-            Layout.fillWidth: true; Layout.fillHeight: true; clip: true; spacing: 4; model: ultron.conversations
+            Layout.fillWidth: true; Layout.fillHeight: true; clip: true; spacing: 6; model: ultron.conversations
+            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
             delegate: Rectangle {
                 required property string conversationId; required property string title; required property string timestamp; required property string preview
                 width: ListView.view.width
-                height: title.toLowerCase().indexOf(search.text.toLowerCase()) >= 0 || search.text === "" ? 54 : 0
-                visible: height > 0; color: mouse.containsMouse ? "#1b1c19" : "#101315"; border.color: "#30291f"
-                Text { anchors.left: parent.left; anchors.leftMargin: 8; anchors.top: parent.top; anchors.topMargin: 7; text: title; color: Theme.text; font.pixelSize: 11; width: parent.width-72; elide: Text.ElideRight }
-                Text { anchors.left: parent.left; anchors.leftMargin: 8; anchors.bottom: parent.bottom; anchors.bottomMargin: 7; text: timestamp + "  //  " + preview; color: Theme.muted; font.family: Theme.mono; font.pixelSize: 8; width: parent.width-76; elide: Text.ElideRight }
+                height: title.toLowerCase().indexOf(search.text.toLowerCase()) >= 0 || search.text === "" ? 60 : 0
+                visible: height > 0; radius: Theme.radius; color: mouse.containsMouse ? "#1b1c19" : "#101315"; border.color: mouse.containsMouse ? Theme.goldDim : Theme.line
+                Text { anchors.left: parent.left; anchors.leftMargin: 12; anchors.top: parent.top; anchors.topMargin: 11; text: title; color: Theme.text; font.pixelSize: Theme.sizeBody; width: parent.width-80; elide: Text.ElideRight }
+                Text { anchors.left: parent.left; anchors.leftMargin: 12; anchors.bottom: parent.bottom; anchors.bottomMargin: 10; text: timestamp + "  //  " + preview; color: Theme.mutedText; font.family: Theme.mono; font.pixelSize: Theme.sizeCaption; width: parent.width-80; elide: Text.ElideRight }
                 MouseArea { id: mouse; anchors.left: parent.left; anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.right: actions.left; hoverEnabled: true; onClicked: ultron.selectConversation(parent.conversationId) }
                 Row {
-                    id: actions; anchors.right: parent.right; anchors.rightMargin: 4; anchors.verticalCenter: parent.verticalCenter; spacing: 2
-                    Button { width: 28; height: 28; text: "R"; onClicked: { historyPanel.selectedConversationId=conversationId; historyPanel.selectedConversationTitle=title; renameField.text=title; renameDialog.open() } }
-                    Button { width: 28; height: 28; text: "X"; onClicked: { historyPanel.selectedConversationId=conversationId; deleteDialog.open() } }
+                    id: actions; anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; spacing: 0
+                    UIconButton { glyph: "edit"; ToolTip.visible: hovered; ToolTip.text: "Rename"; onClicked: { historyPanel.selectedConversationId=conversationId; historyPanel.selectedConversationTitle=title; renameField.text=title; renameDialog.open() } }
+                    UIconButton { glyph: "close"; tone: Theme.crimsonHighlight; ToolTip.visible: hovered; ToolTip.text: "Delete"; onClicked: { historyPanel.selectedConversationId=conversationId; deleteDialog.open() } }
                 }
             }
         }
         RowLayout {
-            Layout.fillWidth: true
-            Button { text: "CLEAR CHATS"; onClicked: clearChatsDialog.open(); font.family: Theme.mono }
-            Button { text: "CLEAR MEMORY"; onClicked: clearMemoryDialog.open(); font.family: Theme.mono }
+            Layout.fillWidth: true; spacing: 8
+            UButton { text: "CLEAR CHATS"; onClicked: clearChatsDialog.open(); tone: Theme.crimsonHighlight; Layout.fillWidth: true; font.pixelSize: Theme.sizeCaption }
+            UButton { text: "CLEAR MEMORY"; onClicked: clearMemoryDialog.open(); tone: Theme.crimsonHighlight; Layout.fillWidth: true; font.pixelSize: Theme.sizeCaption }
         }
     }
     MemoryDialog { id: memoryDialog }

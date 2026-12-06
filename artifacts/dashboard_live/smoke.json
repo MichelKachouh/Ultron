@@ -13,11 +13,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 7.948828024,
-      "inner": -11.534866991999998,
+      "turn": 14.144177832000004,
+      "inner": -22.74560591314286,
       "activity": 0.0,
       "color": "#777d85",
       "nodes": {
@@ -40,11 +40,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 12.202513623999998,
-      "inner": -20.042238191999992,
+      "turn": 19.357072631999998,
+      "inner": -33.17139551314285,
       "activity": 0.0,
       "color": "#777d85",
       "nodes": {
@@ -67,11 +67,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 30.292700784000008,
-      "inner": -43.695327757714296,
+      "turn": 37.407890176,
+      "inner": -57.194796836571435,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -94,11 +94,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 89.36743910285715,
-      "inner": -140.6058458834286,
+      "turn": 99.78062373028573,
+      "inner": -158.80375866514294,
       "activity": 0.0,
       "color": "#358bff",
       "nodes": {
@@ -121,11 +121,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 146.1001958937145,
-      "inner": -264.5287528731429,
+      "turn": 159.67259098171436,
+      "inner": -289.85015884800026,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -148,11 +148,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 187.48278580000022,
-      "inner": -301.73403952685686,
+      "turn": 201.7319964034288,
+      "inner": -327.3532455062859,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -175,11 +175,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 289.25235055542845,
-      "inner": -498.15728737371387,
+      "turn": 307.12400985428553,
+      "inner": -529.1237342400004,
       "activity": 1.0,
       "color": "#f52337",
       "nodes": {
@@ -202,11 +202,11 @@
         900
       ],
       "core_size": [
-        527.3399999999999,
-        527.3399999999999
+        493.5,
+        493.5
       ],
-      "turn": 331.2648393908571,
-      "inner": -589.4514183577137,
+      "turn": 351.5431355239993,
+      "inner": -626.9987887440002,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -229,11 +229,11 @@
         720
       ],
       "core_size": [
-        352.64,
-        352.64
+        343.52,
+        343.52
       ],
-      "turn": 365.34929339085716,
-      "inner": -630.3527631577147,
+      "turn": 389.0344455239993,
+      "inner": -671.988360744,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -256,11 +256,11 @@
         991
       ],
       "core_size": [
-        591.26,
-        591.26
+        557.42,
+        557.42
       ],
-      "turn": 402.77363939085734,
-      "inner": -675.2619783577151,
+      "turn": 427.9808635239994,
+      "inner": -718.7240623439997,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -283,8 +283,8 @@
         991
       ],
       "core_size": [
-        591.26,
-        591.26
+        557.42,
+        557.42
       ],
       "turn": null,
       "inner": null,
@@ -310,11 +310,11 @@
         991
       ],
       "core_size": [
-        591.26,
-        591.26
+        557.42,
+        557.42
       ],
-      "turn": 3.297828,
-      "inner": -3.9573936000000005,
+      "turn": 11.605604,
+      "inner": -13.9267248,
       "activity": 0.0,
       "color": "#ffac1c",
       "nodes": {
@@ -339,14 +339,14 @@
     "Using sg animation driver",
     "Animation Driver: using vsync: 16.65 ms",
     "Animation Driver: using vsync: 16.65 ms",
-    "Creating QRhi with backend D3D11 for window 0x1422790fc90 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1",
+    "Creating QRhi with backend D3D11 for window 0x1e4ecbc2730 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1",
     "FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2",
     "Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)",
     "Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)",
     "  using this adapter",
     "Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)",
-    "Created QRhi 0x14227fc6f50 for window 0x1422790fc90",
-    "Attempting to seed pipeline cache for QRhi 0x14227fc6f50 from 'C:/Users/user/AppData/Local/Project ULTRON/ULTRON Command Interface/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'",
+    "Created QRhi 0x1e4ed2eca90 for window 0x1e4ecbc2730",
+    "Attempting to seed pipeline cache for QRhi 0x1e4ed2eca90 from 'C:/Users/user/AppData/Local/Project ULTRON/ULTRON Command Interface/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'",
     "Seeded bytecode cache with 16 shaders",
     "MSAA sample count for the swapchain is 1. Alpha channel requested = no.",
     "rhi texture atlas dimensions: 2048x1024",
