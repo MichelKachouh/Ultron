@@ -1,0 +1,356 @@
+{
+  "mode": "smoke",
+  "renderer": "Live 3D",
+  "state": "idle",
+  "fixture": "Actual ui_main.py/Main.qml/controller; isolated chats/settings/memory; injected state events, real TTS; no network/tool execution",
+  "observations": [
+    {
+      "label": "startup_muted",
+      "state": "muted",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 7.948828024,
+      "inner": -11.534866991999998,
+      "activity": 0.0,
+      "color": "#777d85",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "muted_moving",
+      "state": "muted",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 12.202513623999998,
+      "inner": -20.042238191999992,
+      "activity": 0.0,
+      "color": "#777d85",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "idle_gold",
+      "state": "idle",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 30.292700784000008,
+      "inner": -43.695327757714296,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "thinking_blue",
+      "state": "thinking",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 89.36743910285715,
+      "inner": -140.6058458834286,
+      "activity": 0.0,
+      "color": "#358bff",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "listening",
+      "state": "listening",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 146.1001958937145,
+      "inner": -264.5287528731429,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "tool",
+      "state": "tool",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 187.48278580000022,
+      "inner": -301.73403952685686,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": true
+      }
+    },
+    {
+      "label": "speaking_crimson",
+      "state": "speaking",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 289.25235055542845,
+      "inner": -498.15728737371387,
+      "activity": 1.0,
+      "color": "#f52337",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "interrupted",
+      "state": "idle",
+      "live": true,
+      "window": [
+        1500,
+        900
+      ],
+      "core_size": [
+        527.3399999999999,
+        527.3399999999999
+      ],
+      "turn": 331.2648393908571,
+      "inner": -589.4514183577137,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "minimum_size",
+      "state": "idle",
+      "live": true,
+      "window": [
+        1180,
+        720
+      ],
+      "core_size": [
+        352.64,
+        352.64
+      ],
+      "turn": 365.34929339085716,
+      "inner": -630.3527631577147,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "maximized",
+      "state": "idle",
+      "live": true,
+      "window": [
+        1920,
+        991
+      ],
+      "core_size": [
+        591.26,
+        591.26
+      ],
+      "turn": 402.77363939085734,
+      "inner": -675.2619783577151,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "fallback",
+      "state": "idle",
+      "live": false,
+      "window": [
+        1920,
+        991
+      ],
+      "core_size": [
+        591.26,
+        591.26
+      ],
+      "turn": null,
+      "inner": null,
+      "activity": 0.0,
+      "color": null,
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    },
+    {
+      "label": "live_restored",
+      "state": "idle",
+      "live": true,
+      "window": [
+        1920,
+        991
+      ],
+      "core_size": [
+        591.26,
+        591.26
+      ],
+      "turn": 3.297828,
+      "inner": -3.9573936000000005,
+      "activity": 0.0,
+      "color": "#ffac1c",
+      "nodes": {
+        "applications": false,
+        "databases": false,
+        "domains": false,
+        "files": false,
+        "folders": false,
+        "gemini": false,
+        "memory": false,
+        "tools": false
+      }
+    }
+  ],
+  "peak_real_speech_activity": 1.0,
+  "video_frames": 0,
+  "video_fps": 15,
+  "video_note": "Wall-time native framebuffer capture, padded to fixed size. Late samples repeated; no interpolated frames. Silent recording; actual SAPI output was active.",
+  "errors": [],
+  "qt_log": [
+    "threaded render loop",
+    "Using sg animation driver",
+    "Animation Driver: using vsync: 16.65 ms",
+    "Animation Driver: using vsync: 16.65 ms",
+    "Creating QRhi with backend D3D11 for window 0x1422790fc90 (wflags 0x1)\n  Graphics API debug/validation layers: 0\n  Debug markers: 0\n  Timestamps: 0\n  Prefer software device: 0\n  Shader/pipeline cache collection: 1",
+    "FLIP_* swapchain supported = true, ALLOW_TEARING supported = true, use legacy (non-FLIP) model = false, max frame latency = 2",
+    "Adapter 0: 'Intel(R) Iris(R) Xe Graphics' (vendor 0x8086 device 0xA7A1 flags 0x0)",
+    "Adapter 1: 'NVIDIA GeForce MX570 A' (vendor 0x10DE device 0x25AA flags 0x0)",
+    "  using this adapter",
+    "Adapter 2: 'Microsoft Basic Render Driver' (vendor 0x1414 device 0x8C flags 0x2)",
+    "Created QRhi 0x14227fc6f50 for window 0x1422790fc90",
+    "Attempting to seed pipeline cache for QRhi 0x14227fc6f50 from 'C:/Users/user/AppData/Local/Project ULTRON/ULTRON Command Interface/cache/qtpipelinecache-x86_64-little_endian-llp64/qqpc_d3d11'",
+    "Seeded bytecode cache with 16 shaders",
+    "MSAA sample count for the swapchain is 1. Alpha channel requested = no.",
+    "rhi texture atlas dimensions: 2048x1024",
+    "animation driver switched to timer mode",
+    "animation driver switched to vsync mode"
+  ]
+}

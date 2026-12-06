@@ -62,6 +62,14 @@ def main():
                     finish()
         QTimer.singleShot(ms,guarded)
 
+    def find_item(root,name):
+        # Repeater delegates are visual children, not QObject children, so findChild misses them.
+        for child in root.childItems():
+            if child.objectName()==name: return child
+            found=find_item(child,name)
+            if found is not None: return found
+        return None
+
     def core(): return wrapper.property("renderedCore")
 
     def inspect(label):
@@ -73,7 +81,7 @@ def main():
         assert wrapper.width()>100 and wrapper.width()<=wrapper.parentItem().width()
         nodes=window.findChild(QObject,"activityNodes")
         for name in controller.activities:
-            node=nodes.findChild(QObject,"activityNode_"+name)
+            node=find_item(nodes,"activityNode_"+name)
             assert node is not None,name
             assert node.x()>=0 and node.x()+node.width()<=nodes.width()+1,(label,name,"horizontal clipping")
             assert node.y()>=0 and node.y()+node.height()<=nodes.height()+1,(label,name,"vertical clipping")
