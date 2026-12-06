@@ -5,12 +5,12 @@ import "../theme"
 
 Panel {
     id: historyPanel
-    title: "CONVERSATION ARCHIVE"
+    title: "Archive"
     property string selectedConversationId: ""
     property string selectedConversationTitle: ""
     ColumnLayout {
         anchors.fill: parent; spacing: 10
-        TextField { id: search; Layout.fillWidth: true; Layout.preferredHeight: Theme.controlHeight; leftPadding: 12; placeholderText: "SEARCH ARCHIVE"; color: Theme.text; placeholderTextColor: Theme.muted; font.family: Theme.mono; font.pixelSize: Theme.sizeLabel; background: Rectangle { radius: Theme.radius; color: Theme.field; border.color: search.activeFocus ? Theme.gold : Theme.border } }
+        TextField { id: search; Layout.fillWidth: true; Layout.preferredHeight: Theme.controlHeight; leftPadding: 12; placeholderText: "SEARCH ARCHIVE"; color: Theme.text; placeholderTextColor: Theme.muted; font.family: Theme.sans; font.pixelSize: Theme.sizeLabel + 1; background: Rectangle { radius: Theme.radius; color: Theme.field; border.color: search.activeFocus ? Theme.accent : Theme.lineStrong } }
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
@@ -24,8 +24,8 @@ Panel {
                 required property string conversationId; required property string title; required property string timestamp; required property string preview
                 width: ListView.view.width
                 height: title.toLowerCase().indexOf(search.text.toLowerCase()) >= 0 || search.text === "" ? 60 : 0
-                visible: height > 0; radius: Theme.radius; color: mouse.containsMouse ? "#1b1c19" : "#101315"; border.color: mouse.containsMouse ? Theme.goldDim : Theme.line
-                Text { anchors.left: parent.left; anchors.leftMargin: 12; anchors.top: parent.top; anchors.topMargin: 11; text: title; color: Theme.text; font.pixelSize: Theme.sizeBody; width: parent.width-80; elide: Text.ElideRight }
+                visible: height > 0; radius: Theme.radius; color: mouse.containsMouse ? Theme.surfaceHigh : Theme.surface; border.color: mouse.containsMouse ? Theme.accentDim : Theme.line
+                Text { anchors.left: parent.left; anchors.leftMargin: 12; anchors.top: parent.top; anchors.topMargin: 11; text: title; color: Theme.text; font.family: Theme.sans; font.weight: Font.DemiBold; font.pixelSize: Theme.sizeBody; width: parent.width-80; elide: Text.ElideRight }
                 Text { anchors.left: parent.left; anchors.leftMargin: 12; anchors.bottom: parent.bottom; anchors.bottomMargin: 10; text: timestamp + "  //  " + preview; color: Theme.mutedText; font.family: Theme.mono; font.pixelSize: Theme.sizeCaption; width: parent.width-80; elide: Text.ElideRight }
                 MouseArea { id: mouse; anchors.left: parent.left; anchors.top: parent.top; anchors.bottom: parent.bottom; anchors.right: actions.left; hoverEnabled: true; onClicked: ultron.selectConversation(parent.conversationId) }
                 Row {
@@ -44,7 +44,7 @@ Panel {
     MemoryDialog { id: memoryDialog }
     Dialog {
         id: renameDialog; modal: true; anchors.centerIn: Overlay.overlay; title: "Rename conversation"
-        contentItem: TextField { id: renameField; width: 340; color: Theme.text; background: Rectangle { color: Theme.surfaceHigh; border.color: Theme.goldDim } }
+        contentItem: TextField { id: renameField; width: 340; color: Theme.text; background: Rectangle { color: Theme.surfaceHigh; border.color: Theme.accentDim } }
         standardButtons: Dialog.Save|Dialog.Cancel
         onAccepted: ultron.renameConversation(historyPanel.selectedConversationId, renameField.text)
     }

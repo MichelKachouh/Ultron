@@ -30,11 +30,11 @@ Item {
             width:expanded?176:124;height:expanded?46:28
             Canvas { id:path;anchors.fill:parent
                 Connections{target:node;function onActiveChanged(){path.requestPaint()}}
-                onPaint:{var c=getContext("2d");c.reset();c.strokeStyle=node.active?Theme.gold:"#263038";c.globalAlpha=node.active?.85:.45;c.lineWidth=node.active?1.2:.65;c.beginPath();c.moveTo(width/2,height/2);c.lineTo(width/2-Math.cos(node.angle)*74,height/2-Math.sin(node.angle)*58);c.stroke();if(node.active){c.fillStyle=Theme.goldBright;c.fillRect(width/2-Math.cos(node.angle)*37-1,height/2-Math.sin(node.angle)*29-1,2,2)}}
+                onPaint:{var c=getContext("2d");c.reset();c.strokeStyle=node.active?Theme.accent:Theme.lineStrong;c.globalAlpha=node.active?.85:.45;c.lineWidth=node.active?1.2:.65;c.beginPath();c.moveTo(width/2,height/2);c.lineTo(width/2-Math.cos(node.angle)*74,height/2-Math.sin(node.angle)*58);c.stroke();if(node.active){c.fillStyle=Theme.accentBright;c.fillRect(width/2-Math.cos(node.angle)*37-1,height/2-Math.sin(node.angle)*29-1,2,2)}}
             }
-            Rectangle { anchors.centerIn:parent;width:parent.width;height:parent.height;color:node.active?"#261b10":"#090d10";border.color:node.active?Theme.gold:"#3a444b";radius:Theme.radius
-                Text{anchors.horizontalCenter:parent.horizontalCenter;anchors.top:parent.top;anchors.topMargin:node.expanded?6:8;text:node.category.label;color:node.active?Theme.goldBright:Theme.mutedText;font.family:Theme.mono;font.pixelSize:10;font.bold:node.active;font.letterSpacing:1}
-                Text{visible:node.expanded;anchors.horizontalCenter:parent.horizontalCenter;anchors.bottom:parent.bottom;anchors.bottomMargin:6;text:node.active?"ACTIVE / VERIFIED":node.category.detail;color:node.active?Theme.gold:"#7a838b";font.family:Theme.mono;font.pixelSize:9}
+            Rectangle { anchors.centerIn:parent;width:parent.width;height:parent.height;color:node.active?Theme.accentWash:Theme.surface;border.color:node.active?Theme.accent:Theme.lineStrong;radius:Theme.radius
+                Text{anchors.horizontalCenter:parent.horizontalCenter;anchors.top:parent.top;anchors.topMargin:node.expanded?6:8;text:node.category.label;color:node.active?Theme.accentBright:Theme.mutedText;font.family:Theme.display;font.pixelSize:11;font.weight:Font.DemiBold;font.letterSpacing:1.6}
+                Text{visible:node.expanded;anchors.horizontalCenter:parent.horizontalCenter;anchors.bottom:parent.bottom;anchors.bottomMargin:6;text:node.active?"ACTIVE / VERIFIED":node.category.detail;color:node.active?Theme.accent:"#7a838b";font.family:Theme.display;font.pixelSize:10}
                 MouseArea{anchors.fill:parent;onClicked:node.expanded=!node.expanded}
             }
         }

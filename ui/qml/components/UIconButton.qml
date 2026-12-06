@@ -11,7 +11,7 @@ Button {
         id: art
         onPaint: {
             var c = getContext("2d"); c.reset()
-            c.strokeStyle = control.hovered || control.visualFocus ? Theme.goldBright : control.tone
+            c.strokeStyle = control.hovered || control.visualFocus ? Theme.accentBright : control.tone
             c.lineWidth = 1.6; c.lineCap = "round"; c.lineJoin = "round"
             var w = width, h = height, m = 9
             c.beginPath()
@@ -28,6 +28,6 @@ Button {
     background: Rectangle {
         radius: Theme.radius
         color: control.down ? "#2a2214" : control.hovered ? "#1a1812" : "transparent"
-        border.width: control.visualFocus ? 2 : 0; border.color: Theme.goldBright
+        border.width: control.visualFocus ? 2 : 0; border.color: Theme.accentBright
     }
 }
