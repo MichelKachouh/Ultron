@@ -1,0 +1,26 @@
+{
+  "low": {
+    "shell_circuits": 4651,
+    "shell_plates": 442,
+    "inner_circuits": 5432,
+    "inner_plates": 289,
+    "reactor_circuits": 1010,
+    "reactor_plates": 4
+  },
+  "balanced": {
+    "shell_circuits": 5335,
+    "shell_plates": 442,
+    "inner_circuits": 6220,
+    "inner_plates": 289,
+    "reactor_circuits": 1203,
+    "reactor_plates": 4
+  },
+  "high": {
+    "shell_circuits": 5902,
+    "shell_plates": 442,
+    "inner_circuits": 6780,
+    "inner_plates": 289,
+    "reactor_circuits": 1370,
+    "reactor_plates": 4
+  }
+}

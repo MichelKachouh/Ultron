@@ -1,0 +1,13 @@
+.venv/
+.env
+memory.json
+.ultron-memory-*.tmp
+__pycache__/
+*.pyc
+conversations.json
+.ultron-conversations-*.tmp
+# Local speech models and recordings
+models/
+*.wav
+*.pcm
+*.mp3artifacts/

@@ -1,0 +1,3 @@
+# Optional developer-only capture/visual verification. Not required by the preview.
+imageio-ffmpeg==0.7.0
+numpy==2.5.4

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<InstanceTable>
+  <Instance position="-26.125355 -9.132581 -25.519230" eulerRotation="53.474598 17.316317 -146.362686" scale="0.135000 0.025000 0.028000" color="#bfbfbf" custom="4 0.235283 -0.379857 0" />
+  <Instance position="-3.897056 -31.823841 19.000000" eulerRotation="-0.000000 -0.000000 -108.861969" scale="0.135000 0.025000 0.028000" color="#bfbfbf" custom="4 0.232928 -0.104506 0" />
+  <Instance position="38.876686 -15.930658 -12.480770" eulerRotation="-2.840375 -10.216660 -31.000990" scale="0.135000 0.025000 0.028000" color="#bfbfbf" custom="4 0.273929 0.065408 0" />
+  <Instance position="-21.015779 24.675434 25.519232" eulerRotation="29.556957 -11.750803 137.380768" scale="0.135000 0.025000 0.028000" color="#bfbfbf" custom="4 0.257828 0.182368 0" />
+</InstanceTable>
