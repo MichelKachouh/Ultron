@@ -1,4 +1,4 @@
-import { HolographicCore } from './core.js';
+import { createOrb } from './orb.js';
 import { renderMarkdown, escapeHtml } from './markdown.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,8 +21,11 @@ const changed = (key, value) => { const s = JSON.stringify(value); if (seen[key]
 const send = (cmd, ...args) => api.send(cmd, ...args);
 
 /* ---------- core ---------- */
-const core = new HolographicCore($('core'));
+const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');   // OS setting; the in-app MOTION toggle also counts
+const core = createOrb($('core'), { quality: snap.quality, forceFallback: new URLSearchParams(location.search).get('renderer') === '2d' });
 core.start();
+const reducedMotion = () => snap.reducedMotion || reduceQuery.matches;
+reduceQuery.addEventListener('change', () => core.set({ reducedMotion: reducedMotion() }));
 
 /* ---------- dialogs ---------- */
 function confirmDialog(title) {
@@ -48,7 +51,7 @@ function renderHeader() {
   $('motion').textContent = snap.reducedMotion ? 'MOTION: REDUCED' : 'MOTION: ACTIVE';
   $('motion').classList.toggle('muted-tone', snap.reducedMotion);
   if (document.activeElement !== $('quality')) $('quality').value = snap.quality;
-  core.set({ state: snap.state, quality: snap.quality, reducedMotion: snap.reducedMotion });
+  core.set({ state: snap.state, quality: snap.quality, reducedMotion: reducedMotion() });
 }
 
 function renderTelemetry() {
@@ -145,6 +148,7 @@ function render() {
 
 /* ---------- events ---------- */
 $('motion').onclick = () => send('toggleReducedMotion');
+$('float').onclick = () => api.window('toggleFloat');
 $('quality').onchange = (e) => send('setGraphicsQuality', e.target.value);
 $('send').onclick = submit;
 $('composer').addEventListener('input', () => { $('send').disabled = snap.busy || !$('composer').value.trim(); });
@@ -191,12 +195,12 @@ api.onMessage((message) => {
     if (!activeConversation) activeConversation = (snap.conversations.find((c) => c.title === snap.title) || {}).conversationId || null;
     $('offline').hidden = true; render();
   } else if (message.type === 'audio') core.setSpeech(message.level, message.available);
-  else if (message.type === 'offline') { $('offline').hidden = false; }
+  else if (message.type === 'offline') { $('offline').hidden = false; core.set({ state: 'error' }); }
 });
 
 /* ---------- demo mode (verification only: no backend) ---------- */
 if (demo) {
-  const states = { idle: 'SYSTEM READY', thinking: 'CONTROLLED STATE VERIFICATION', speaking: 'REAL WINDOWS TTS VERIFICATION', listening: 'MICROPHONE ARMED', approval: 'APPROVAL REQUIRED', muted: 'SYSTEM READY' };
+  const states = { idle: 'SYSTEM READY', thinking: 'CONTROLLED STATE VERIFICATION', speaking: 'REAL WINDOWS TTS VERIFICATION', listening: 'MICROPHONE ARMED', approval: 'APPROVAL REQUIRED', muted: 'SYSTEM READY', error: 'REQUEST FAILED' };
   const now = '17:42:08';
   snap = { ...snap, state: demo, muted: demo === 'muted', busy: ['thinking', 'speaking'].includes(demo), status: states[demo] || 'SYSTEM READY', title: 'Network diagnostics', quality: 'Balanced',
     activities: { gemini: demo === 'thinking', tools: demo === 'tool', memory: true },
