@@ -11,3 +11,4 @@ models/
 *.wav
 *.pcm
 *.mp3
+desktop/node_modules/
