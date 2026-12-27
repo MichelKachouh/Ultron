@@ -9,6 +9,21 @@ Electron main  --spawn-->  python -m ui.web_bridge   (hosts DashboardController 
 Renderer (HTML/CSS/JS + three.js core), sandboxed, no Node access, strict CSP
 ```
 
+## Orb
+
+The core reacts to the controller state: `idle`, `listening`, `thinking`, `speaking`, `error`
+(plus `muted`, `approval` and `tool`, which keep their own colours). Motion is shared by three renderers
+through `renderer/orb-model.mjs`:
+
+- **3D core** (three.js on WebGL) in the main window.
+- **2D fallback** (`renderer/orb2d.js`) when WebGL is unavailable, or with `?renderer=2d`.
+- **Floating orb** (`FLOAT ORB` button): a small frameless, always-on-top window at Low quality.
+  Drag it by the orb, double-click to open the main window, `X` to hide it.
+
+Performance: frame rate is capped (24 / 30 / 60 fps for Low / Balanced / High), the device pixel ratio is
+capped (1 / 1.5 / 2), the loop stops while the window is hidden, and with reduced motion (in-app MOTION
+toggle or the OS setting) rotation stops and the loop ends once colour and pulse settle.
+
 ## Run
 
 ```powershell
@@ -26,13 +41,14 @@ and write `electron.exe` into `node_modules/electron/path.txt`.
 ## Verify
 
 ```powershell
-npm test                                   # Markdown renderer (HTML escaping)
+npm test                                   # Markdown renderer (HTML escaping) and orb motion model
 ..\.venv\Scripts\python.exe -m unittest test_web_bridge   # bridge protocol and allowlist
 $env:ULTRON_DEMO="thinking"; $env:ULTRON_CAPTURE="shot.png"; npm start   # no-backend state capture
 ```
 
-`ULTRON_DEMO` accepts `idle|thinking|speaking|listening|approval|muted`. `ULTRON_CAPTURE`
-saves a PNG after `ULTRON_CAPTURE_MS` (default 6000) and quits.
+`ULTRON_DEMO` accepts `idle|thinking|speaking|listening|approval|muted|error|tool`. `ULTRON_CAPTURE`
+saves a PNG after `ULTRON_CAPTURE_MS` (default 6000) and quits. `ULTRON_RENDERER=2d` forces the 2D orb,
+`ULTRON_FLOAT=1` opens the floating orb at start (its capture is written next to the main one as `-float.png`).
 
 ## Security notes
 
@@ -44,4 +60,5 @@ saves a PNG after `ULTRON_CAPTURE_MS` (default 6000) and quits.
 
 ## Not ported yet
 
-The floating orb / "Summon core" window and the 2D V3.1 fallback renderer.
+The Qt-only renderers (V3.1, V4 surfaces, Quick3D) stay in the Qt app; the desktop UI uses the 3D core
+and the 2D fallback above.
