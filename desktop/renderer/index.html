@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRON // COMMAND INTERFACE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="muted">
+<header class="topbar">
+  <h1 class="wordmark">ULTRON</h1>
+  <span class="pill" id="statePill"><i class="dot"></i><span id="stateText">MUTED</span></span>
+  <span class="tagline">PRIVATE INTELLIGENCE COMMAND INTERFACE</span>
+  <span class="spacer"></span>
+  <time id="clock" class="clock">--:--:--</time>
+  <label class="select"><span class="sr">Quality</span>
+    <select id="quality"><option>Low</option><option selected>Balanced</option><option>High</option></select></label>
+  <button class="btn" id="motion" type="button">MOTION: ACTIVE</button>
+</header>
+
+<main class="deck">
+  <section class="col-left">
+    <article class="panel" id="telemetryPanel">
+      <header class="panel-head"><h2>System telemetry</h2><span class="meta">LIVE</span></header>
+      <div class="panel-body"><ul class="gauges" id="gauges"></ul></div>
+    </article>
+    <article class="panel grow" id="archivePanel">
+      <header class="panel-head"><h2>Archive</h2></header>
+      <div class="panel-body archive">
+        <input id="search" type="search" placeholder="SEARCH ARCHIVE" aria-label="Search archive" autocomplete="off">
+        <div class="row">
+          <button class="btn strong grow" id="newChat" type="button">+ NEW</button>
+          <button class="btn grow" id="openMemory" type="button">MEMORY</button>
+        </div>
+        <ul class="chats" id="chats"></ul>
+        <div class="row">
+          <button class="btn danger grow" id="clearChats" type="button">CLEAR CHATS</button>
+          <button class="btn danger grow" id="clearMemory" type="button">CLEAR MEMORY</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="col-center">
+    <article class="panel grow" id="corePanel">
+      <header class="panel-head"><h2>Cognitive core</h2><span class="meta" id="coreMeta">EXECUTION CONTEXT ONLY&nbsp;&nbsp;/&nbsp;&nbsp;NO PRIVATE REASONING</span></header>
+      <div class="panel-body core-stage" id="stage">
+        <canvas id="core" aria-label="Holographic core"></canvas>
+        <div id="nodes" class="nodes" aria-label="Verified activity"></div>
+        <div class="readout"><strong id="readState">MUTED</strong><span id="readStatus">SYSTEM READY</span></div>
+      </div>
+    </article>
+    <article class="panel" id="logPanel">
+      <header class="panel-head"><h2>Operation log</h2><span class="meta">AUDITED EVENTS</span></header>
+      <div class="panel-body logbody">
+        <div class="row">
+          <label class="select"><span class="sr">Category</span>
+            <select id="logCategory"><option>All</option><option>Files</option><option>Tools</option><option>Network</option><option>Memory</option><option>System</option><option>Security</option><option>Errors</option></select></label>
+          <input id="logFilter" class="grow" type="search" placeholder="FILTER EVENTS" aria-label="Filter events" autocomplete="off">
+          <button class="btn" id="logPause" type="button">PAUSE</button>
+          <button class="btn" id="logClear" type="button">CLEAR VIEW</button>
+        </div>
+        <div class="log" id="log" role="log"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="col-right">
+    <article class="panel grow" id="chatPanel">
+      <header class="panel-head"><h2>Active conversation</h2><span class="meta" id="chatMeta">STANDBY</span></header>
+      <div class="panel-body chat">
+        <div class="chat-title"><div><h3 id="title">New conversation</h3><p id="status" class="status">SYSTEM READY</p></div><i class="dot live" id="busyDot"></i></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="composer">
+          <textarea id="composer" rows="3" placeholder="Enter directive" aria-label="Message"></textarea>
+          <button class="btn strong" id="send" type="button">SEND</button>
+        </div>
+        <button class="btn danger wide" id="interrupt" type="button">INTERRUPT STANDBY</button>
+        <div class="row">
+          <button class="btn cyan grow" id="mic" type="button">MICROPHONE MUTED</button>
+          <button class="btn cyan" id="listen" type="button">LISTEN</button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div class="offline" id="offline" hidden><div><h2>Backend offline</h2><p>The Python controller stopped. Voice, chat and tools are unavailable.</p><button class="btn strong" id="reconnect" type="button">RESTART BACKEND</button></div></div>
+
+<dialog id="approval" class="modal danger-modal">
+  <h2>AUTHORIZATION REQUIRED</h2>
+  <dl id="approvalFields"></dl>
+  <p class="meta" id="approvalId"></p>
+  <div class="row"><button class="btn grow" id="deny" type="button">DENY</button><button class="btn strong grow" id="approve" type="button">APPROVE ONCE</button></div>
+</dialog>
+<dialog id="confirm" class="modal"><h2 id="confirmTitle">Are you sure?</h2><div class="row end"><button class="btn" id="confirmNo" type="button">CANCEL</button><button class="btn strong" id="confirmYes" type="button">CONFIRM</button></div></dialog>
+<dialog id="prompt" class="modal"><h2 id="promptTitle">Edit</h2><textarea id="promptField" rows="4"></textarea><div class="row end"><button class="btn" id="promptNo" type="button">CANCEL</button><button class="btn strong" id="promptYes" type="button">SAVE</button></div></dialog>
+<dialog id="memory" class="modal wide-modal"><h2>Legacy memory inspector</h2><p class="meta">Validated Phase 1/2 conversation memory. Changes are written atomically.</p><ul id="memoryList" class="memlist"></ul><div class="row end"><button class="btn" id="memoryClose" type="button">CLOSE</button></div></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

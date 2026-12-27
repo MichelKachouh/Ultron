@@ -2,6 +2,9 @@
 
 ## Launch
 
+Preferred: the Electron front end, see `desktop/README.md` (`ultron.cmd` or `cd desktop && npm start`).
+The Qt/QML interface below remains available.
+
 ```powershell
 .\.venv\Scripts\python.exe ui_main.py
 ```

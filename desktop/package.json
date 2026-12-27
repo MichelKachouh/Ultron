@@ -1,0 +1,17 @@
+{
+  "name": "ultron-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ULTRON command interface (Electron front end for the Python controller)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
