@@ -20,7 +20,7 @@ volume. It must not be presented as a reference-faithful replacement yet.
 - [Native motion checks](artifacts/live_core/motion_checks.json)
 - [Matched benchmark records](artifacts/live_core/benchmark.json)
 - [Real audio playback check](artifacts/live_core/audio_playback_checks.json)
-- [Full regression test output](artifacts/live_core/tests.txt)
+- Regression output for this run was not kept: the saved log only recorded a failed run ("Access was denied"), so it was removed. Current status: `.venv\Scripts\python.exe -m unittest discover` (120 tests) and `npm test` in `desktop/`.
 
 The video uses equal 640×640 logical viewports. The left side is the unmodified
 V3.1 component, including its existing subtle animation. The right side uses
