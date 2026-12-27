@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ULTRON // CORE</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="float.css">
+</head>
+<body data-state="muted">
+<main class="float" id="frame">
+  <div class="orb-holder" id="holder" title="Drag to move. Double-click to open ULTRON.">
+    <canvas id="orb" aria-label="ULTRON core"></canvas>
+  </div>
+  <div class="caption" id="caption">MUTED</div>
+  <div class="actions">
+    <button class="tiny" id="show" type="button" title="Open the main window" aria-label="Open the main window">OPEN</button>
+    <button class="tiny" id="close" type="button" title="Hide the floating orb" aria-label="Hide the floating orb">X</button>
+  </div>
+</main>
+<script type="module" src="float.js"></script>
+</body>
+</html>
